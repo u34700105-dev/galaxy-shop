@@ -157,13 +157,18 @@ radial-gradient(1px 1px at 95% 26%,#fff 50%,transparent),#07031a!important}
 .meth{gap:6px}.meth img{margin-bottom:4px}.meth-s{font-size:12px;font-weight:400;color:#a99dd6;line-height:1.4}
 .meth:active{transform:scale(.98)}
 .meth:focus-visible{outline:2px solid #c78bff;outline-offset:2px}
+
+.head{justify-content:center}
+.nav{background:#fff!important;border-top:1px solid #e6dcf7}
+.nav .tabs button{color:#777}
+.nav .tabs button[aria-current="true"]{color:#6a3df0;background:none;box-shadow:inset 0 2px 0 #7c2fe0}
+.nav .tabs button[aria-current="true"] svg{filter:none}
 </style>
 </head>
 <body>
 <main class="card" id="home">
   <div class="head">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5cff"/><stop offset="1" stop-color="#ff4fd8"/></linearGradient></defs><circle cx="26" cy="20" r="12" fill="url(#g)"/><path d="M4 56c0-14 10-22 22-22s22 8 22 22z" fill="url(#g)"/><path d="M52 14v16M44 22h16" stroke="#c78bff" stroke-width="5" stroke-linecap="round"/></svg>
-    <h1>เข้าสู่ระบบ</h1>
+    <h1>➜] เข้าสู่ระบบ</h1>
   </div>
   <p class="sub">เข้าสู่ระบบ เพื่อใช้บริการ</p>
 
@@ -237,7 +242,6 @@ radial-gradient(1px 1px at 95% 26%,#fff 50%,transparent),#07031a!important}
       <button type="button" class="pclose" id="pclose" aria-label="ปิด">✕</button>
       <img class="pav" id="pavimg" alt="">
       <div class="pname" id="pname"></div>
-      <div class="badge">👑 ลูกค้าระดับทั่วไป</div>
       <button type="button" class="pbtn" id="pcontact"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>ติดต่อฝ่ายบริการ</span><span class="ch">›</span></button>
       <div class="contact" id="contact" hidden>เบอร์ติดต่อ: <a href="tel:2092018344">2092018344</a> <button type="button" class="lnk" id="pcopy">คัดลอก</button></div>
       <button type="button" class="pbtn plogout" id="plogout"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H9"/></svg><span>ออกจากระบบ</span></button>
