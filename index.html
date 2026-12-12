@@ -299,7 +299,7 @@ html,body{overflow-x:hidden}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,doc,setDoc,serverTimestamp,onSnapshot,collection,addDoc,query,where,runTransaction,updateDoc,increment,getDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {PACKS,findPack} from "./packs.js?v=20261212";
+const {PACKS,findPack}=await import("./packs.js?t="+Date.now());
 const app=initializeApp({
   apiKey:"AIzaSyBn5DB363vlF__1KjhPEgEqGgONiaXZq10",
   authDomain:"galaxy-shop-8cb4b.firebaseapp.com",
