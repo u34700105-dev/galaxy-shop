@@ -37,34 +37,34 @@ export const PACKS = {
     warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "เพชร (Diamond)", items: [
-        { id: "mlb-86", name: "86 💎 (78 Diamonds +8 Bonus)", price: 31000 },
-        { id: "mlb-172", name: "172 💎 (156 Diamonds +16 Bonus)", price: 61000 },
-        { id: "mlb-257", name: "257 💎 (234 Diamonds +23 Bonus)", price: 88000 },
-        { id: "mlb-343", name: "343 💎 (312 Diamonds +31 Bonus)", price: 118000 },
-        { id: "mlb-429", name: "429 💎 (390 Diamonds +39 Bonus)", price: 147000 },
-        { id: "mlb-600", name: "600 💎 (546 Diamonds +54 Bonus)", price: 205000 },
-        { id: "mlb-706", name: "706 💎 (625 Diamonds +81 Bonus)", price: 235000 },
-        { id: "mlb-792", name: "792 💎 (703 Diamonds +89 Bonus)", price: 264000 },
-        { id: "mlb-1049", name: "1049 💎 (937 Diamonds +112 Bonus)", price: 341000 },
+        { id: "mlb-86", name: "86 💎 (78 Diamonds +8 Bonus)", price: 39000 },
+        { id: "mlb-172", name: "172 💎 (156 Diamonds +16 Bonus)", price: 70000 },
+        { id: "mlb-257", name: "257 💎 (234 Diamonds +23 Bonus)", price: 98000 },
+        { id: "mlb-343", name: "343 💎 (312 Diamonds +31 Bonus)", price: 130000 },
+        { id: "mlb-429", name: "429 💎 (390 Diamonds +39 Bonus)", price: 161000 },
+        { id: "mlb-600", name: "600 💎 (546 Diamonds +54 Bonus)", price: 221000 },
+        { id: "mlb-706", name: "706 💎 (625 Diamonds +81 Bonus)", price: 253000 },
+        { id: "mlb-792", name: "792 💎 (703 Diamonds +89 Bonus)", price: 284000 },
+        { id: "mlb-1049", name: "1049 💎 (937 Diamonds +112 Bonus)", price: 375000 },
         { id: "mlb-1135", name: "1135 💎 (1015 Diamonds +120 Bonus)", price: 380000 },
-        { id: "mlb-2195", name: "2195 💎 (1860 Diamonds +335 Bonus)", price: 707000 },
-        { id: "mlb-3688", name: "3688 💎 (3099 Diamonds +589 Bonus)", price: 1177000 },
-        { id: "mlb-5532", name: "5532 💎 (4649 Diamonds +883 Bonus)", price: 1775000 },
-        { id: "mlb-9288", name: "9288 💎 (7740 Diamonds +1548 Bonus)", price: 2948000 }
+        { id: "mlb-2195", name: "2195 💎 (1860 Diamonds +335 Bonus)", price: 750000 },
+        { id: "mlb-3688", name: "3688 💎 (3099 Diamonds +589 Bonus)", price: 1246000 },
+        { id: "mlb-5532", name: "5532 💎 (4649 Diamonds +883 Bonus)", price: 1875000 },
+        { id: "mlb-9288", name: "9288 💎 (7740 Diamonds +1548 Bonus)", price: 3111000 }
       ]},
       { title: "เติมครั้งแรก (โบนัส x2)", items: [
-        { id: "mlb-f55", name: "50+5 💎 (เติมครั้งแรกรับโบนัส 50 ตามในเกม)", price: 20000 },
-        { id: "mlb-f165", name: "150+15 💎 (เติมครั้งแรกรับโบนัส 150 ตามในเกม)", price: 58000 },
-        { id: "mlb-f275", name: "250+25 💎 (เติมครั้งแรกรับโบนัส 250 ตามในเกม)", price: 93000 },
-        { id: "mlb-f565", name: "500+65 💎 (เติมครั้งแรกรับโบนัส 500 ตามในเกม)", price: 189000 }
+        { id: "mlb-f55", name: "50+5 💎 (เติมครั้งแรกรับโบนัส 50 ตามในเกม)", price: 27000 },
+        { id: "mlb-f165", name: "150+15 💎 (เติมครั้งแรกรับโบนัส 150 ตามในเกม)", price: 67000 },
+        { id: "mlb-f275", name: "250+25 💎 (เติมครั้งแรกรับโบนัส 250 ตามในเกม)", price: 104000 },
+        { id: "mlb-f565", name: "500+65 💎 (เติมครั้งแรกรับโบนัส 500 ตามในเกม)", price: 205000 }
       ]},
       { title: "แพ็กพิเศษ / รายสัปดาห์", items: [
-        { id: "mlb-elite", name: "Weekly Elite Bundle", price: 20000 },
-        { id: "mlb-wp1", name: "Diamond Weekly Pass", price: 38000 },
+        { id: "mlb-elite", name: "Weekly Elite Bundle", price: 27000 },
+        { id: "mlb-wp1", name: "Diamond Weekly Pass", price: 46000 },
         { id: "mlb-wp2", name: "Diamond Weekly Pass x2", price: 75000 },
         { id: "mlb-wp3", name: "Diamond Weekly Pass x3", price: 112000 },
-        { id: "mlb-epic", name: "Monthly Epic Bundle", price: 96000 },
-        { id: "mlb-miya", name: "Twilight Miya Pass", price: 199000 }
+        { id: "mlb-epic", name: "Monthly Epic Bundle", price: 107000 },
+        { id: "mlb-miya", name: "Twilight Miya Pass", price: 213000 }
       ]}
     ]
   },
