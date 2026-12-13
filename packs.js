@@ -235,6 +235,46 @@ export const PACKS = {
       ]}
     ]
   },
+  genshin: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    digits: true,
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "Genesis Crystals (ใช้ในเกมหลัก แลกเป็น Primogems)", items: [
+        { id: "gi-gc60", name: "60 Genesis Crystals", price: 35000 },
+        { id: "gi-gc330", name: "330 Genesis Crystals (300+30)", price: 141000 },
+        { id: "gi-gc1090", name: "1,090 Genesis Crystals (980+110)", price: 408000 },
+        { id: "gi-gc2240", name: "2,240 Genesis Crystals (1,980+260)", price: 802000 },
+        { id: "gi-gc3880", name: "3,880 Genesis Crystals (3,280+600)", price: 1365000 },
+        { id: "gi-gc8080", name: "8,080 Genesis Crystals (6,480+1,600)", price: 2650000 }
+      ]},
+      { title: "พรแห่งดวงจันทร์", items: [
+        { id: "gi-welkin", name: "พรแห่งดวงจันทร์ (Blessing of the Welkin Moon)", price: 141000 }
+      ]},
+      { title: "Chronal Nexus (ใช้ในโหมด Miliastra Wonderland เท่านั้น ไม่ใช่ Genesis Crystals)", items: [
+        { id: "gi-cn60", name: "60 Chronal Nexus", price: 32000 },
+        { id: "gi-cn330", name: "330 Chronal Nexus (300+30)", price: 128000 },
+        { id: "gi-cn1090", name: "1,090 Chronal Nexus (980+110)", price: 377000 },
+        { id: "gi-cn2240", name: "2,240 Chronal Nexus (1,980+260)", price: 748000 },
+        { id: "gi-cn3880", name: "3,880 Chronal Nexus (3,280+600)", price: 1220000 },
+        { id: "gi-cn8080", name: "8,080 Chronal Nexus (6,480+1,600)", price: 2499000 }
+      ]}
+    ]
+  },
+  supersus: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    digits: true,
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "การ์ดและแพ็ก", items: [
+        { id: "ss-weekly", name: "Weekly Card 36 บาท", price: 31000 },
+        { id: "ss-pass", name: "SUPER PASS 180 บาท", price: 126000 },
+        { id: "ss-bundle", name: "SUPER PASS BUNDLE 343 บาท", price: 233000 },
+        { id: "ss-monthly", name: "Monthly Card 361 บาท", price: 245000 },
+        { id: "ss-vip", name: "Super VIP Card 415 บาท", price: 281000 }
+      ]}
+    ]
+  },
   dungeon: {
     intro: "เลือกไอดีที่ต้องการ แล้วกดซื้อสินค้า ระบบจะส่งชื่อผู้ใช้และรหัสผ่านให้ทันที ดูย้อนหลังได้ในหน้าประวัติ",
     empty: "ตอนนี้ยังไม่มีรายการ กลับมาดูใหม่เร็วๆ นี้",
