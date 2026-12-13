@@ -6,28 +6,28 @@ export const PACKS = {
         { id: "ff-33", name: "33 {gem}", price: 15000, auto: true },
         { id: "ff-68", name: "68 {gem}", price: 22000, auto: true },
         { id: "ff-172", name: "172 {gem}", price: 43000, auto: true },
-        { id: "ff-310", name: "310 {gem}", price: 71000, auto: true },
-        { id: "ff-517", name: "517 {gem}", price: 114000, auto: true },
-        { id: "ff-690", name: "690 {gem}", price: 149000, auto: true },
-        { id: "ff-1052", name: "1,052 {gem}", price: 220000, auto: true },
-        { id: "ff-1801", name: "1,801 {gem}", price: 362000, auto: true },
-        { id: "ff-3698", name: "3,698 {gem}", price: 716000, auto: true }
+        { id: "ff-310", name: "310 {gem}", price: 72000, auto: true },
+        { id: "ff-517", name: "517 {gem}", price: 115000, auto: true },
+        { id: "ff-690", name: "690 {gem}", price: 152000, auto: true },
+        { id: "ff-1052", name: "1,052 {gem}", price: 224000, auto: true },
+        { id: "ff-1801", name: "1,801 {gem}", price: 366000, auto: true },
+        { id: "ff-3698", name: "3,698 {gem}", price: 722000, auto: true }
       ]},
       { title: "สมาชิกรายสัปดาห์ / รายเดือน", items: [
-        { id: "ff-w200", name: "Weekly Membership Lite", price: 31000, auto: true, note: "รับเพชรรวม 200 เม็ด (60 เม็ดทันที + วันละ 20 เม็ด เป็นเวลา 7 วัน)" },
-        { id: "ff-w450", name: "Weekly Membership", price: 55000, auto: true, note: "รับเพชรรวม 450 เม็ด (100 เม็ดทันที + วันละ 50 เม็ด เป็นเวลา 7 วัน) พร้อมสิทธิ์ส่วนลดในร้านค้าประจำวันและสิทธิพิเศษอื่นๆ" },
-        { id: "ff-m2600", name: "Monthly Membership", price: 220000, auto: true, note: "รับเพชรรวม 2,600 เม็ด (500 เม็ดทันที + วันละ 70 เม็ด เป็นเวลา 30 วัน) กล่องสุ่มเครื่องประดับนำโชค 15 กล่อง สิทธิ์ร้านค้ายานพาหนะราคาพิเศษ และสิทธิพิเศษอื่นๆ" }
+        { id: "ff-w200", name: "Weekly Membership Lite", price: 32000, auto: true, note: "รับเพชรรวม 200 เม็ด (60 เม็ดทันที + วันละ 20 เม็ด เป็นเวลา 7 วัน)" },
+        { id: "ff-w450", name: "Weekly Membership", price: 56000, auto: true, note: "รับเพชรรวม 450 เม็ด (100 เม็ดทันที + วันละ 50 เม็ด เป็นเวลา 7 วัน) พร้อมสิทธิ์ส่วนลดในร้านค้าประจำวันและสิทธิพิเศษอื่นๆ" },
+        { id: "ff-m2600", name: "Monthly Membership", price: 223000, auto: true, note: "รับเพชรรวม 2,600 เม็ด (500 เม็ดทันที + วันละ 70 เม็ด เป็นเวลา 30 วัน) กล่องสุ่มเครื่องประดับนำโชค 15 กล่อง สิทธิ์ร้านค้ายานพาหนะราคาพิเศษ และสิทธิพิเศษอื่นๆ" }
       ]},
       { title: "Booyah Pass", items: [
-        { id: "ff-bp", name: "อัปเกรด Booyah Pass", price: 71000, auto: true, note: "ถ้าเปิดสิทธิ์ซีซันนี้แล้ว ซื้อซ้ำจะได้ FF Token 10 เหรียญแทน (ไม่แนะนำให้ซื้อซ้ำในเดือนนี้) รับรางวัลทางกล่องจดหมายในเกม" }
+        { id: "ff-bp", name: "อัปเกรด Booyah Pass", price: 72000, auto: true, note: "ถ้าเปิดสิทธิ์ซีซันนี้แล้ว ซื้อซ้ำจะได้ FF Token 10 เหรียญแทน (ไม่แนะนำให้ซื้อซ้ำในเดือนนี้) รับรางวัลทางกล่องจดหมายในเกม" }
       ]},
       { title: "การเติบโต (แลกรับได้ 1 ครั้งต่อไอดี ตรวจสอบในเกมก่อนซื้อว่าแพ็กนี้ยังวางจำหน่าย)", items: [
         { id: "ff-lv6", name: "การเติบโตระดับ 6", price: 12000, auto: true },
-        { id: "ff-lv10", name: "การเติบโตระดับ 10", price: 19000, auto: true },
-        { id: "ff-lv15", name: "การเติบโตระดับ 15", price: 19000, auto: true },
-        { id: "ff-lv20", name: "การเติบโตระดับ 20", price: 19000, auto: true },
-        { id: "ff-lv25", name: "การเติบโตระดับ 25", price: 19000, auto: true },
-        { id: "ff-lv30", name: "การเติบโตระดับ 30", price: 24000, auto: true }
+        { id: "ff-lv10", name: "การเติบโตระดับ 10", price: 20000, auto: true },
+        { id: "ff-lv15", name: "การเติบโตระดับ 15", price: 20000, auto: true },
+        { id: "ff-lv20", name: "การเติบโตระดับ 20", price: 20000, auto: true },
+        { id: "ff-lv25", name: "การเติบโตระดับ 25", price: 20000, auto: true },
+        { id: "ff-lv30", name: "การเติบโตระดับ 30", price: 27000, auto: true }
       ]}
     ]
   },
