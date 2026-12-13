@@ -3,15 +3,15 @@ export const PACKS = {
   freefire: {
     groups: [
       { title: "เพชร (Diamond)", items: [
-        { id: "ff-33", name: "33 💎", price: 15000, auto: true },
-        { id: "ff-68", name: "68 💎", price: 22000, auto: true },
-        { id: "ff-172", name: "172 💎", price: 43000, auto: true },
-        { id: "ff-310", name: "310 💎", price: 71000, auto: true },
-        { id: "ff-517", name: "517 💎", price: 114000, auto: true },
-        { id: "ff-690", name: "690 💎", price: 149000, auto: true },
-        { id: "ff-1052", name: "1,052 💎", price: 220000, auto: true },
-        { id: "ff-1801", name: "1,801 💎", price: 362000, auto: true },
-        { id: "ff-3698", name: "3,698 💎", price: 716000, auto: true }
+        { id: "ff-33", name: "33 {gem}", price: 15000, auto: true },
+        { id: "ff-68", name: "68 {gem}", price: 22000, auto: true },
+        { id: "ff-172", name: "172 {gem}", price: 43000, auto: true },
+        { id: "ff-310", name: "310 {gem}", price: 71000, auto: true },
+        { id: "ff-517", name: "517 {gem}", price: 114000, auto: true },
+        { id: "ff-690", name: "690 {gem}", price: 149000, auto: true },
+        { id: "ff-1052", name: "1,052 {gem}", price: 220000, auto: true },
+        { id: "ff-1801", name: "1,801 {gem}", price: 362000, auto: true },
+        { id: "ff-3698", name: "3,698 {gem}", price: 716000, auto: true }
       ]},
       { title: "สมาชิกรายสัปดาห์ / รายเดือน", items: [
         { id: "ff-w200", name: "Weekly Membership Lite", price: 31000, auto: true, note: "รับเพชรรวม 200 เม็ด (60 เม็ดทันที + วันละ 20 เม็ด เป็นเวลา 7 วัน)" },
@@ -34,29 +34,29 @@ export const PACKS = {
   mlbb: {
     idLabel: "UID (เลขไอดีผู้เล่น)",
     digits: true,
-    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "เพชร (Diamond)", items: [
-        { id: "mlb-86", name: "86 💎 (78 Diamonds +8 Bonus)", price: 39000 },
-        { id: "mlb-172", name: "172 💎 (156 Diamonds +16 Bonus)", price: 70000 },
-        { id: "mlb-257", name: "257 💎 (234 Diamonds +23 Bonus)", price: 98000 },
-        { id: "mlb-343", name: "343 💎 (312 Diamonds +31 Bonus)", price: 130000 },
-        { id: "mlb-429", name: "429 💎 (390 Diamonds +39 Bonus)", price: 161000 },
-        { id: "mlb-600", name: "600 💎 (546 Diamonds +54 Bonus)", price: 221000 },
-        { id: "mlb-706", name: "706 💎 (625 Diamonds +81 Bonus)", price: 253000 },
-        { id: "mlb-792", name: "792 💎 (703 Diamonds +89 Bonus)", price: 284000 },
-        { id: "mlb-1049", name: "1049 💎 (937 Diamonds +112 Bonus)", price: 375000 },
-        { id: "mlb-1135", name: "1135 💎 (1015 Diamonds +120 Bonus)", price: 380000 },
-        { id: "mlb-2195", name: "2195 💎 (1860 Diamonds +335 Bonus)", price: 750000 },
-        { id: "mlb-3688", name: "3688 💎 (3099 Diamonds +589 Bonus)", price: 1246000 },
-        { id: "mlb-5532", name: "5532 💎 (4649 Diamonds +883 Bonus)", price: 1875000 },
-        { id: "mlb-9288", name: "9288 💎 (7740 Diamonds +1548 Bonus)", price: 3111000 }
+        { id: "mlb-86", name: "86 {gem} (78 Diamonds +8 Bonus)", price: 39000 },
+        { id: "mlb-172", name: "172 {gem} (156 Diamonds +16 Bonus)", price: 70000 },
+        { id: "mlb-257", name: "257 {gem} (234 Diamonds +23 Bonus)", price: 98000 },
+        { id: "mlb-343", name: "343 {gem} (312 Diamonds +31 Bonus)", price: 130000 },
+        { id: "mlb-429", name: "429 {gem} (390 Diamonds +39 Bonus)", price: 161000 },
+        { id: "mlb-600", name: "600 {gem} (546 Diamonds +54 Bonus)", price: 221000 },
+        { id: "mlb-706", name: "706 {gem} (625 Diamonds +81 Bonus)", price: 253000 },
+        { id: "mlb-792", name: "792 {gem} (703 Diamonds +89 Bonus)", price: 284000 },
+        { id: "mlb-1049", name: "1049 {gem} (937 Diamonds +112 Bonus)", price: 375000 },
+        { id: "mlb-1135", name: "1135 {gem} (1015 Diamonds +120 Bonus)", price: 380000 },
+        { id: "mlb-2195", name: "2195 {gem} (1860 Diamonds +335 Bonus)", price: 750000 },
+        { id: "mlb-3688", name: "3688 {gem} (3099 Diamonds +589 Bonus)", price: 1246000 },
+        { id: "mlb-5532", name: "5532 {gem} (4649 Diamonds +883 Bonus)", price: 1875000 },
+        { id: "mlb-9288", name: "9288 {gem} (7740 Diamonds +1548 Bonus)", price: 3111000 }
       ]},
       { title: "เติมครั้งแรก (โบนัส x2)", items: [
-        { id: "mlb-f55", name: "50+5 💎 (เติมครั้งแรกรับโบนัส 50 ตามในเกม)", price: 27000 },
-        { id: "mlb-f165", name: "150+15 💎 (เติมครั้งแรกรับโบนัส 150 ตามในเกม)", price: 67000 },
-        { id: "mlb-f275", name: "250+25 💎 (เติมครั้งแรกรับโบนัส 250 ตามในเกม)", price: 104000 },
-        { id: "mlb-f565", name: "500+65 💎 (เติมครั้งแรกรับโบนัส 500 ตามในเกม)", price: 205000 }
+        { id: "mlb-f55", name: "50+5 {gem} (เติมครั้งแรกรับโบนัส 50 ตามในเกม)", price: 27000 },
+        { id: "mlb-f165", name: "150+15 {gem} (เติมครั้งแรกรับโบนัส 150 ตามในเกม)", price: 67000 },
+        { id: "mlb-f275", name: "250+25 {gem} (เติมครั้งแรกรับโบนัส 250 ตามในเกม)", price: 104000 },
+        { id: "mlb-f565", name: "500+65 {gem} (เติมครั้งแรกรับโบนัส 500 ตามในเกม)", price: 205000 }
       ]},
       { title: "แพ็กพิเศษ / รายสัปดาห์", items: [
         { id: "mlb-elite", name: "Weekly Elite Bundle", price: 27000 },
@@ -71,7 +71,7 @@ export const PACKS = {
   rov: {
     idLabel: "UID (เลขไอดีผู้เล่น)",
     digits: true,
-    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "คูปอง (Coupon)", items: [
         { id: "rov-11", name: "11 คูปอง", price: 15000 },
@@ -102,26 +102,26 @@ export const PACKS = {
   },
   magicchess: {
     idLabel: "UID (เลขไอดีผู้เล่น)",
-    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "เพชร (Diamonds)", items: [
-        { id: "mc-5", name: "5 💎", price: 9000 },
-        { id: "mc-11", name: "11 💎", price: 12000 },
-        { id: "mc-22", name: "22 💎", price: 15000 },
-        { id: "mc-56", name: "56 💎", price: 27000 },
-        { id: "mc-112", name: "112 💎", price: 47000 },
-        { id: "mc-223", name: "223 💎", price: 83000 },
-        { id: "mc-336", name: "336 💎", price: 127000 },
-        { id: "mc-570", name: "570 💎", price: 203000 },
-        { id: "mc-1163", name: "1,163 💎", price: 398000 },
-        { id: "mc-2398", name: "2,398 💎", price: 790000 },
-        { id: "mc-6042", name: "6,042 💎", price: 1934000 }
+        { id: "mc-5", name: "5 {gem}", price: 9000 },
+        { id: "mc-11", name: "11 {gem}", price: 12000 },
+        { id: "mc-22", name: "22 {gem}", price: 15000 },
+        { id: "mc-56", name: "56 {gem}", price: 27000 },
+        { id: "mc-112", name: "112 {gem}", price: 47000 },
+        { id: "mc-223", name: "223 {gem}", price: 83000 },
+        { id: "mc-336", name: "336 {gem}", price: 127000 },
+        { id: "mc-570", name: "570 {gem}", price: 203000 },
+        { id: "mc-1163", name: "1,163 {gem}", price: 398000 },
+        { id: "mc-2398", name: "2,398 {gem}", price: 790000 },
+        { id: "mc-6042", name: "6,042 {gem}", price: 1934000 }
       ]},
       { title: "เติมครั้งแรก (รับได้ 1 ครั้งต่อบัญชี)", items: [
-        { id: "mc-100f", name: "100 💎 (สำหรับการซื้อครั้งแรก)", price: 27000 },
-        { id: "mc-300f", name: "300 💎 (สำหรับการซื้อครั้งแรก)", price: 67000 },
-        { id: "mc-500f", name: "500 💎 (สำหรับการซื้อครั้งแรก)", price: 107000 },
-        { id: "mc-1000f", name: "1,000 💎 (สำหรับการซื้อครั้งแรก)", price: 206000 }
+        { id: "mc-100f", name: "100 {gem} (สำหรับการซื้อครั้งแรก)", price: 27000 },
+        { id: "mc-300f", name: "300 {gem} (สำหรับการซื้อครั้งแรก)", price: 67000 },
+        { id: "mc-500f", name: "500 {gem} (สำหรับการซื้อครั้งแรก)", price: 107000 },
+        { id: "mc-1000f", name: "1,000 {gem} (สำหรับการซื้อครั้งแรก)", price: 206000 }
       ]},
       { title: "แพ็กพิเศษ / รายสัปดาห์", items: [
         { id: "mc-wp", name: "Weekly Pass 65 บาท", price: 47000 },
@@ -132,7 +132,7 @@ export const PACKS = {
   },
   valorant: {
     idLabel: "Riot ID (ชื่อ#แท็ก)",
-    warn: "⚠️ กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
+    warn: "{warn} กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
     groups: [
       { title: "VALORANT Points", items: [
         { id: "vl-475", name: "475 Points", price: 98000 },
@@ -171,7 +171,7 @@ export const PACKS = {
   },
   heartopia: {
     idLabel: "UID (เลขไอดี เว้นวรรค 1 ครั้ง แล้วตามด้วยรหัสต่อท้าย เช่น 123456789012345 ab12c)",
-    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "Heart Diamond", items: [
         { id: "ht-20", name: "20 Heart Diamond", price: 18000 },
@@ -192,7 +192,7 @@ export const PACKS = {
   codm: {
     idLabel: "UID (เลขไอดีผู้เล่น)",
     digits: true,
-    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "CP (COD Points)", items: [
         { id: "cod-48", name: "48 CP", price: 22000 },
@@ -208,7 +208,7 @@ export const PACKS = {
   },
   wildrift: {
     idLabel: "Riot ID (ชื่อ#แท็ก)",
-    warn: "⚠️ กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
+    warn: "{warn} กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
     groups: [
       { title: "Wild Cores", items: [
         { id: "wr-425", name: "425 Cores", price: 114000 },
@@ -223,7 +223,7 @@ export const PACKS = {
   pubg: {
     idLabel: "UID (เลขไอดีผู้เล่น)",
     digits: true,
-    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "UC (Unknown Cash)", items: [
         { id: "pubg-60", name: "60 UC", price: 31000 },
@@ -238,7 +238,7 @@ export const PACKS = {
   genshin: {
     idLabel: "UID (เลขไอดีผู้เล่น)",
     digits: true,
-    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "Genesis Crystals (ใช้ในเกมหลัก แลกเป็น Primogems)", items: [
         { id: "gi-gc60", name: "60 Genesis Crystals", price: 35000 },
@@ -264,7 +264,7 @@ export const PACKS = {
   supersus: {
     idLabel: "UID (เลขไอดีผู้เล่น)",
     digits: true,
-    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "การ์ดและแพ็ก", items: [
         { id: "ss-weekly", name: "Weekly Card 36 บาท", price: 31000 },
@@ -275,11 +275,53 @@ export const PACKS = {
       ]}
     ]
   },
+  racingmaster: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    digits: true,
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "แพ็กพิเศษ / บัตร", items: [
+        { id: "rm-starter", name: "แพ็กพิเศษสำหรับมือใหม่ 11 บาท", price: 14000 },
+        { id: "rm-weekly", name: "บัตรรายสัปดาห์ 33 บาท", price: 29000 },
+        { id: "rm-fund", name: "กองทุนพัฒนา 210 บาท", price: 150000 },
+        { id: "rm-season", name: "สัญญาซีซั่นพิเศษ 309 บาท", price: 217000 }
+      ]},
+      { title: "Gems", items: [
+        { id: "rm-221", name: "221 Gems", price: 74000 },
+        { id: "rm-368", name: "368 Gems", price: 118000 },
+        { id: "rm-735", name: "735 Gems", price: 231000 },
+        { id: "rm-1050", name: "1,050 Gems", price: 333000 },
+        { id: "rm-1470", name: "1,470 Gems", price: 462000 },
+        { id: "rm-2205", name: "2,205 Gems", price: 687000 },
+        { id: "rm-3570", name: "3,570 Gems", price: 1089000 },
+        { id: "rm-6930", name: "6,930 Gems", price: 2110000 }
+      ]}
+    ]
+  },
+  wuwa: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    digits: true,
+    servers: ["SEA", "Asia (AS)", "America (US)", "Europe (EU)", "Taiwan, Hong Kong, Macau (CN)"],
+    warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบ UID และเลือกเซิร์ฟเวอร์ให้ถูกต้องก่อนชำระ",
+    groups: [
+      { title: "Lunites", items: [
+        { id: "ww-60", name: "60 Lunites", price: 28000 },
+        { id: "ww-330", name: "330 Lunites", price: 114000 },
+        { id: "ww-1090", name: "1,090 Lunites", price: 334000 },
+        { id: "ww-2240", name: "2,240 Lunites", price: 662000 },
+        { id: "ww-3880", name: "3,880 Lunites", price: 1079000 },
+        { id: "ww-8080", name: "8,080 Lunites", price: 2210000 }
+      ]},
+      { title: "สมาชิก (Subscription)", items: [
+        { id: "ww-sub", name: "Lunite Subscription 179 บาท", price: 114000 }
+      ]}
+    ]
+  },
   dungeon: {
     intro: "เลือกไอดีที่ต้องการ แล้วกดซื้อสินค้า ระบบจะส่งชื่อผู้ใช้และรหัสผ่านให้ทันที ดูย้อนหลังได้ในหน้าประวัติ",
     empty: "ตอนนี้ยังไม่มีรายการ กลับมาดูใหม่เร็วๆ นี้",
     groups: [
-      // price: 0 = ยังไม่ตั้งราคา (สีเทา กดไม่ได้) | จำนวนสต๊อกตั้งในหน้าแอดมิน (ปุ่ม 🆔 ไอดี)
+      // price: 0 = ยังไม่ตั้งราคา (สีเทา กดไม่ได้) | จำนวนสต๊อกตั้งในหน้าแอดมิน (ปุ่ม ไอดี)
       { title: "ไอดี Blox Fruits", items: [
         { id: "acc-01", name: "ไก่ตัน 3-5หมัด", img: "a32", det: ["3-5 หมัด", "สุ่มผลแดง", "LV.2800(MAX)"], price: 0, stock: 0 },
         { id: "acc-02", name: "ไก่ตัน 6หมัด", img: "a31", det: ["หมัดก็อด", "สุ่มผลแดง", "LV.2800(MAX)"], price: 0, stock: 0 },
@@ -326,7 +368,7 @@ export const PACKS = {
   fruits: {
     idLabel: "ชื่อผู้ใช้ Roblox (Username)",
     intro: "กรอกชื่อผู้ใช้ Roblox เลือกผลที่ต้องการ แล้วกดสั่งซื้อ ทางร้านจะส่งผลให้ในเกม ห้ามกรอกรหัสผ่านเกม",
-    warn: "⚠️ กรุณาตรวจสอบในเกมว่าถึงเลเวล 700 และไปถึงทะเลที่ 2 แล้ว และมีผลที่สามารถเทรดได้\nก่อนสั่งซื้อ ต้องมีผลราคาถูก (ผลกาก) ไว้ 1 ลูก สำหรับใช้เทรดรับผลที่สั่ง",
+    warn: "{warn} กรุณาตรวจสอบในเกมว่าถึงเลเวล 700 และไปถึงทะเลที่ 2 แล้ว และมีผลที่สามารถเทรดได้\nก่อนสั่งซื้อ ต้องมีผลราคาถูก (ผลกาก) ไว้ 1 ลูก สำหรับใช้เทรดรับผลที่สั่ง",
     introOut: "",
     groups: [
       { title: "ผลปีศาจ", items: [
@@ -355,35 +397,35 @@ export const PACKS = {
 
 // แพ็กเก่าที่เลิกขายแล้ว เก็บไว้ให้หน้า admin ยังคิดราคาออเดอร์เก่าที่ค้างอยู่ได้ (ไม่แสดงในหน้าร้าน)
 const LEGACY = [
-  { id: "ml-55", name: "55 💎", price: 19000 },
-  { id: "ml-86", name: "86 💎 (78+8)", price: 29000 },
-  { id: "ml-172", name: "172 💎", price: 52000 },
-  { id: "ml-257", name: "257 💎 (234+23)", price: 86000 },
-  { id: "ml-275", name: "275 💎", price: 84000 },
-  { id: "ml-320", name: "320 💎", price: 97000 },
-  { id: "ml-344", name: "344 💎", price: 106000 },
-  { id: "ml-422", name: "422 💎", price: 136000 },
-  { id: "ml-565", name: "565 💎", price: 170000 },
-  { id: "ml-706", name: "706 💎 (625+81)", price: 216000 },
-  { id: "ml-1130", name: "1,130 💎", price: 356000 },
-  { id: "ml-1412", name: "1,412 💎", price: 436000 },
-  { id: "ml-2195", name: "2,195 💎", price: 666000 },
-  { id: "ml-3698", name: "3,698 💎 (3099+589)", price: 1095000 },
-  { id: "ml-4000", name: "4,000 💎", price: 1189000 },
-  { id: "ml-5532", name: "5,532 💎 (4649+883)", price: 1630000 },
-  { id: "ml-6044", name: "6,044 💎", price: 1790000 },
-  { id: "ml-7030", name: "7,030 💎", price: 2100000 },
-  { id: "ml-9288", name: "9,288 💎 (7740+1548)", price: 2700000 },
-  { id: "ml-10080", name: "10,080 💎", price: 2755000 },
-  { id: "ml-f50", name: "50 💎 + 50 💎", price: 18000 },
-  { id: "ml-f165", name: "165 💎 (150+15)", price: 52000 },
-  { id: "ml-f250", name: "250 💎 + 250 💎 (250+25)", price: 86000 },
-  { id: "ml-f500", name: "500 💎 + 500 💎 (500+55)", price: 172000 },
+  { id: "ml-55", name: "55 {gem}", price: 19000 },
+  { id: "ml-86", name: "86 {gem} (78+8)", price: 29000 },
+  { id: "ml-172", name: "172 {gem}", price: 52000 },
+  { id: "ml-257", name: "257 {gem} (234+23)", price: 86000 },
+  { id: "ml-275", name: "275 {gem}", price: 84000 },
+  { id: "ml-320", name: "320 {gem}", price: 97000 },
+  { id: "ml-344", name: "344 {gem}", price: 106000 },
+  { id: "ml-422", name: "422 {gem}", price: 136000 },
+  { id: "ml-565", name: "565 {gem}", price: 170000 },
+  { id: "ml-706", name: "706 {gem} (625+81)", price: 216000 },
+  { id: "ml-1130", name: "1,130 {gem}", price: 356000 },
+  { id: "ml-1412", name: "1,412 {gem}", price: 436000 },
+  { id: "ml-2195", name: "2,195 {gem}", price: 666000 },
+  { id: "ml-3698", name: "3,698 {gem} (3099+589)", price: 1095000 },
+  { id: "ml-4000", name: "4,000 {gem}", price: 1189000 },
+  { id: "ml-5532", name: "5,532 {gem} (4649+883)", price: 1630000 },
+  { id: "ml-6044", name: "6,044 {gem}", price: 1790000 },
+  { id: "ml-7030", name: "7,030 {gem}", price: 2100000 },
+  { id: "ml-9288", name: "9,288 {gem} (7740+1548)", price: 2700000 },
+  { id: "ml-10080", name: "10,080 {gem}", price: 2755000 },
+  { id: "ml-f50", name: "50 {gem} + 50 {gem}", price: 18000 },
+  { id: "ml-f165", name: "165 {gem} (150+15)", price: 52000 },
+  { id: "ml-f250", name: "250 {gem} + 250 {gem} (250+25)", price: 86000 },
+  { id: "ml-f500", name: "500 {gem} + 500 {gem} (500+55)", price: 172000 },
   { id: "ml-elite", name: "Weekly Elite Bundle", price: 18000 },
   { id: "ml-wk2", name: "การ์ดรายสัปดาห์ x2", price: 69000 },
   { id: "ml-wk3", name: "การ์ดรายสัปดาห์ x3", price: 104000 },
   { id: "ml-daily220", name: "แพ็กรับเพชรรายวัน", price: 35000 },
-  { id: "ml-epic275", name: "แพ็ก Epic 275 💎 (จำกัดเดือนละ 1 ครั้ง)", price: 90000 },
+  { id: "ml-epic275", name: "แพ็ก Epic 275 {gem} (จำกัดเดือนละ 1 ครั้ง)", price: 90000 },
   { id: "ml-thavay", name: "Thavay Lai", price: 176000 }
 ];
 
