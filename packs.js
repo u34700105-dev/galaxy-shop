@@ -169,6 +169,72 @@ export const PACKS = {
       ]}
     ]
   },
+  heartopia: {
+    idLabel: "UID (เลขไอดี เว้นวรรค 1 ครั้ง แล้วตามด้วยรหัสต่อท้าย เช่น 123456789012345 ab12c)",
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "Heart Diamond", items: [
+        { id: "ht-20", name: "20 Heart Diamond", price: 18000 },
+        { id: "ht-60", name: "60 Heart Diamond (แพ็ก 33 บาท)", price: 32000 },
+        { id: "ht-320", name: "320 Heart Diamond", price: 131000 },
+        { id: "ht-730", name: "730 Heart Diamond (แพ็ก 339 บาท)", price: 255000 },
+        { id: "ht-1370", name: "1,370 Heart Diamond (แพ็ก 639 บาท)", price: 474000 },
+        { id: "ht-2130", name: "2,130 Heart Diamond (แพ็ก 990 บาท)", price: 730000 },
+        { id: "ht-3550", name: "3,550 Heart Diamond (แพ็ก 1,650 บาท)", price: 1211000 },
+        { id: "ht-7050", name: "7,050 Heart Diamond (แพ็ก 3,190 บาท)", price: 2335000 }
+      ]},
+      { title: "สมาชิก GAMG", items: [
+        { id: "ht-junior", name: "GAMG Junior Membership", price: 21000 },
+        { id: "ht-formal", name: "GAMG Formal Membership", price: 80000 }
+      ]}
+    ]
+  },
+  codm: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    digits: true,
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "CP (COD Points)", items: [
+        { id: "cod-48", name: "48 CP", price: 22000 },
+        { id: "cod-126", name: "126 CP", price: 43000 },
+        { id: "cod-227", name: "227 CP", price: 71000 },
+        { id: "cod-252", name: "252 CP", price: 78000 },
+        { id: "cod-378", name: "378 CP", price: 114000 },
+        { id: "cod-792", name: "792 CP", price: 220000 },
+        { id: "cod-1440", name: "1,440 CP", price: 362000 },
+        { id: "cod-3000", name: "3,000 CP", price: 716000 }
+      ]}
+    ]
+  },
+  wildrift: {
+    idLabel: "Riot ID (ชื่อ#แท็ก)",
+    warn: "⚠️ กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
+    groups: [
+      { title: "Wild Cores", items: [
+        { id: "wr-425", name: "425 Cores", price: 114000 },
+        { id: "wr-1000", name: "1,000 Cores", price: 249000 },
+        { id: "wr-1850", name: "1,850 Cores", price: 434000 },
+        { id: "wr-3275", name: "3,275 Cores", price: 754000 },
+        { id: "wr-4800", name: "4,800 Cores", price: 1074000 },
+        { id: "wr-10000", name: "10,000 Cores", price: 2140000 }
+      ]}
+    ]
+  },
+  pubg: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    digits: true,
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "UC (Unknown Cash)", items: [
+        { id: "pubg-60", name: "60 UC", price: 31000 },
+        { id: "pubg-325", name: "325 UC", price: 124000 },
+        { id: "pubg-660", name: "660 UC", price: 240000 },
+        { id: "pubg-1800", name: "1,800 UC", price: 588000 },
+        { id: "pubg-3850", name: "3,850 UC", price: 1168000 },
+        { id: "pubg-8100", name: "8,100 UC", price: 2328000 }
+      ]}
+    ]
+  },
   dungeon: {
     intro: "เลือกไอดีที่ต้องการ แล้วกดซื้อสินค้า ระบบจะส่งชื่อผู้ใช้และรหัสผ่านให้ทันที ดูย้อนหลังได้ในหน้าประวัติ",
     empty: "ตอนนี้ยังไม่มีรายการ กลับมาดูใหม่เร็วๆ นี้",
