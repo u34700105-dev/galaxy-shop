@@ -100,6 +100,75 @@ export const PACKS = {
       ]}
     ]
   },
+  magicchess: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "เพชร (Diamonds)", items: [
+        { id: "mc-5", name: "5 💎", price: 9000 },
+        { id: "mc-11", name: "11 💎", price: 12000 },
+        { id: "mc-22", name: "22 💎", price: 15000 },
+        { id: "mc-56", name: "56 💎", price: 27000 },
+        { id: "mc-112", name: "112 💎", price: 47000 },
+        { id: "mc-223", name: "223 💎", price: 83000 },
+        { id: "mc-336", name: "336 💎", price: 127000 },
+        { id: "mc-570", name: "570 💎", price: 203000 },
+        { id: "mc-1163", name: "1,163 💎", price: 398000 },
+        { id: "mc-2398", name: "2,398 💎", price: 790000 },
+        { id: "mc-6042", name: "6,042 💎", price: 1934000 }
+      ]},
+      { title: "เติมครั้งแรก (รับได้ 1 ครั้งต่อบัญชี)", items: [
+        { id: "mc-100f", name: "100 💎 (สำหรับการซื้อครั้งแรก)", price: 27000 },
+        { id: "mc-300f", name: "300 💎 (สำหรับการซื้อครั้งแรก)", price: 67000 },
+        { id: "mc-500f", name: "500 💎 (สำหรับการซื้อครั้งแรก)", price: 107000 },
+        { id: "mc-1000f", name: "1,000 💎 (สำหรับการซื้อครั้งแรก)", price: 206000 }
+      ]},
+      { title: "แพ็กพิเศษ / รายสัปดาห์", items: [
+        { id: "mc-wp", name: "Weekly Pass 65 บาท", price: 47000 },
+        { id: "mc-bfd", name: "Battle for Discounts 35 บาท", price: 29000 },
+        { id: "mc-lukas", name: "Lukas's Battle Bounty 35 บาท", price: 29000 }
+      ]}
+    ]
+  },
+  valorant: {
+    idLabel: "Riot ID (ชื่อ#แท็ก)",
+    warn: "⚠️ กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
+    groups: [
+      { title: "VALORANT Points", items: [
+        { id: "vl-475", name: "475 Points", price: 98000 },
+        { id: "vl-1000", name: "1,000 Points", price: 188000 },
+        { id: "vl-1475", name: "1,475 Points", price: 280000 },
+        { id: "vl-2050", name: "2,050 Points", price: 369000 },
+        { id: "vl-2525", name: "2,525 Points", price: 462000 },
+        { id: "vl-3050", name: "3,050 Points", price: 553000 },
+        { id: "vl-3650", name: "3,650 Points", price: 648000 },
+        { id: "vl-4100", name: "4,100 Points", price: 735000 },
+        { id: "vl-4125", name: "4,125 Points", price: 742000 },
+        { id: "vl-4650", name: "4,650 Points", price: 833000 },
+        { id: "vl-5350", name: "5,350 Points", price: 926000 },
+        { id: "vl-5825", name: "5,825 Points", price: 1022000 },
+        { id: "vl-6350", name: "6,350 Points", price: 1113000 },
+        { id: "vl-6825", name: "6,825 Points", price: 1204000 },
+        { id: "vl-7150", name: "7,150 Points", price: 1281000 },
+        { id: "vl-7400", name: "7,400 Points", price: 1295000 },
+        { id: "vl-7875", name: "7,875 Points", price: 1386000 },
+        { id: "vl-8200", name: "8,200 Points", price: 1463000 },
+        { id: "vl-8400", name: "8,400 Points", price: 1477000 },
+        { id: "vl-8750", name: "8,750 Points", price: 1561000 },
+        { id: "vl-9000", name: "9,000 Points", price: 1575000 },
+        { id: "vl-9475", name: "9,475 Points", price: 1666000 },
+        { id: "vl-9800", name: "9,800 Points", price: 1742000 },
+        { id: "vl-10000", name: "10,000 Points", price: 1756000 },
+        { id: "vl-11000", name: "11,000 Points", price: 1845000 },
+        { id: "vl-12000", name: "12,000 Points", price: 2036000 },
+        { id: "vl-13050", name: "13,050 Points", price: 2218000 },
+        { id: "vl-14650", name: "14,650 Points", price: 2498000 },
+        { id: "vl-16350", name: "16,350 Points", price: 2778000 },
+        { id: "vl-22000", name: "22,000 Points", price: 3701000 },
+        { id: "vl-33000", name: "33,000 Points", price: 5548000 }
+      ]}
+    ]
+  },
   dungeon: {
     intro: "เลือกไอดีที่ต้องการ แล้วกดซื้อสินค้า ระบบจะส่งชื่อผู้ใช้และรหัสผ่านให้ทันที ดูย้อนหลังได้ในหน้าประวัติ",
     empty: "ตอนนี้ยังไม่มีรายการ กลับมาดูใหม่เร็วๆ นี้",
