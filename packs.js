@@ -304,15 +304,15 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบ UID และเลือกเซิร์ฟเวอร์ให้ถูกต้องก่อนชำระ",
     groups: [
       { title: "Lunites", items: [
-        { id: "ww-60", name: "60 Lunites", price: 28000 },
-        { id: "ww-330", name: "330 Lunites", price: 114000 },
-        { id: "ww-1090", name: "1,090 Lunites", price: 334000 },
-        { id: "ww-2240", name: "2,240 Lunites", price: 662000 },
-        { id: "ww-3880", name: "3,880 Lunites", price: 1079000 },
-        { id: "ww-8080", name: "8,080 Lunites", price: 2210000 }
+        { id: "ww-60", name: "60 Lunites", price: 29000 },
+        { id: "ww-330", name: "330 Lunites", price: 115000 },
+        { id: "ww-1090", name: "1,090 Lunites", price: 338000 },
+        { id: "ww-2240", name: "2,240 Lunites", price: 670000 },
+        { id: "ww-3880", name: "3,880 Lunites", price: 1092000 },
+        { id: "ww-8080", name: "8,080 Lunites", price: 2236000 }
       ]},
       { title: "สมาชิก (Subscription)", items: [
-        { id: "ww-sub", name: "Lunite Subscription 179 บาท", price: 114000 }
+        { id: "ww-sub", name: "Lunite Subscription 179 บาท", price: 115000 }
       ]}
     ]
   },
