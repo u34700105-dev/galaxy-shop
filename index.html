@@ -309,6 +309,15 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,doc,setDoc,serverTimestamp,onSnapshot,collection,addDoc,query,where,runTransaction,updateDoc,increment,getDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const {PACKS,findPack}=await import("./packs.js?t="+Date.now());
+const cfgNum = (v, d, z) => { if (v === undefined || v === null || v === '') return d; const n = Number(v); return Number.isFinite(n) && (z ? n >= 0 : n > 0) ? n : d; };
+function calcPrice(thb, cfg) {
+const rate = cfgNum(cfg && cfg.rate, 690), minP = cfgNum(cfg && cfg.minProfit, 2500, 1), pct = cfgNum(cfg && cfg.pct, 1, 1), step = cfgNum(cfg && cfg.round, 500);
+const cost = thb * rate;
+return Math.ceil((cost + minP + cost * pct / 100) / step) * step;
+}
+let CFG={};
+function applyDyn(){for(const k in PACKS)PACKS[k].groups.forEach(gr=>gr.items.forEach(p=>{if(p.thb>0){p._p0=calcPrice(p.thb,CFG);p.price=p._p0}}))}
+applyDyn();
 const app=initializeApp({
   apiKey:"AIzaSyBn5DB363vlF__1KjhPEgEqGgONiaXZq10",
   authDomain:"galaxy-shop-8cb4b.firebaseapp.com",
@@ -673,7 +682,7 @@ function showPacks(g){
     go.disabled=true;
     try{
       if(autoMode&&sel.auto){
-        await placeOrderFn({game:g.id,packId:sel.id,playerId:pid,server:srv?srv.value:undefined});bumpPop(g);
+        await placeOrderFn({game:g.id,packId:sel.id,playerId:pid,server:srv?srv.value:undefined,expectedPrice:sel.price});bumpPop(g);
         msg.className='msg';msg.textContent='ส่งออเดอร์แล้ว ระบบกำลังเติมเกมให้อัตโนมัติ ดูสถานะที่เมนู "รายการสั่งซื้อล่าสุด"';
       }else{
         const odata={uid:auth.currentUser.uid,username:who,game:g.name,playerId:pidFull,item:plain(sel.name),packId:sel.id,price:sel.price,status:'pending',createdAt:serverTimestamp()};
@@ -837,7 +846,7 @@ onAuthStateChanged(auth,u=>{
   stopTab();
   if(u){who=(u.email||'').replace(DOMAIN,'');showApp();
     const u1=onSnapshot(doc(db,'users',u.uid),s=>{curBal=s.exists()?(s.data().balance||0):0;$('balnum').textContent=fmt(curBal)},()=>{});
-    const u2=onSnapshot(doc(db,'config','shop'),s=>{autoMode=!!(s.exists()&&s.data().autoTopup===true)},()=>{autoMode=false});
+    const u2=onSnapshot(doc(db,'config','shop'),s=>{const d=s.exists()?(s.data()||{}):{};autoMode=d.autoTopup===true;CFG=d;applyDyn();const a=$('ac');if(curPack&&a&&a.querySelector('.packs')&&(a.querySelector('h2.gh')||{}).textContent===curPack.name)showPacks(curPack)},()=>{autoMode=false});
     unBal=()=>{u1();u2()};
   }else{$('balnum').textContent='0';showHome()}
 });
@@ -895,7 +904,7 @@ $('rgo').onclick=async()=>{
     },()=>{});
     onSnapshot(doc(db,'system','prices'),s=>{
       const ov=s.exists()?(s.data()||{}):{};
-      const fix=p=>{if(p._p0===undefined)p._p0=p.price;p.price=Number.isFinite(ov[p.id])?ov[p.id]:p._p0};
+      const fix=p=>{if(p._p0===undefined)p._p0=p.price;p.price=(!(p.thb>0)&&Number.isFinite(ov[p.id]))?ov[p.id]:p._p0};
       for(const k in PACKS)PACKS[k].groups.forEach(gr=>gr.items.forEach(p=>{
         if(p.variants){p.variants.forEach(fix);const ps=p.variants.map(v=>v.price).filter(x=>x>0);p.price=ps.length?Math.min.apply(null,ps):0}
         else fix(p);

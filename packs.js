@@ -1,33 +1,33 @@
-// ราคาสินค้าหน้าร้าน | auto:true = เติมอัตโนมัติ, ไม่มี = ร้านเติมเอง | price = ราคาขาย (กีบ)
+// ราคาสินค้าหน้าร้าน (แพ็กที่มี thb = เติมอัตโนมัติ ราคาคำนวณสดจาก thb × config/shop ใน Firebase; price คือค่าสำรอง) | auto:true = เติมอัตโนมัติ, ไม่มี = ร้านเติมเอง | price = ราคาขาย (กีบ)
 export const PACKS = {
   freefire: {
     groups: [
       { title: "เพชร (Diamond)", items: [
-        { id: "ff-33", name: "33 {gem}", price: 15000, auto: true },
-        { id: "ff-68", name: "68 {gem}", price: 22000, auto: true },
-        { id: "ff-172", name: "172 {gem}", price: 43000, auto: true },
-        { id: "ff-310", name: "310 {gem}", price: 71000, auto: true },
-        { id: "ff-517", name: "517 {gem}", price: 113000, auto: true },
-        { id: "ff-690", name: "690 {gem}", price: 149000, auto: true },
-        { id: "ff-1052", name: "1,052 {gem}", price: 219000, auto: true },
-        { id: "ff-1801", name: "1,801 {gem}", price: 360000, auto: true },
-        { id: "ff-3698", name: "3,698 {gem}", price: 713000, auto: true }
+        { id: "ff-33", name: "33 {gem}", price: 9500, auto: true, thb: 9.95 },
+        { id: "ff-68", name: "68 {gem}", price: 16500, auto: true, thb: 19.9 },
+        { id: "ff-172", name: "172 {gem}", price: 37500, auto: true, thb: 49.85 },
+        { id: "ff-310", name: "310 {gem}", price: 65500, auto: true, thb: 89.74 },
+        { id: "ff-517", name: "517 {gem}", price: 107000, auto: true, thb: 149.64 },
+        { id: "ff-690", name: "690 {gem}", price: 142000, auto: true, thb: 199.6 },
+        { id: "ff-1052", name: "1,052 {gem}", price: 211500, auto: true, thb: 299.39 },
+        { id: "ff-1801", name: "1,801 {gem}", price: 350500, auto: true, thb: 498.99 },
+        { id: "ff-3698", name: "3,698 {gem}", price: 698000, auto: true, thb: 997.87 }
       ]},
       { title: "สมาชิกรายสัปดาห์ / รายเดือน", items: [
-        { id: "ff-w200", name: "Weekly Membership Lite", price: 31000, auto: true, note: "รับเพชรรวม 200 เม็ด (60 เม็ดทันที + วันละ 20 เม็ด เป็นเวลา 7 วัน)" },
-        { id: "ff-w450", name: "Weekly Membership", price: 54000, auto: true, note: "รับเพชรรวม 450 เม็ด (100 เม็ดทันที + วันละ 50 เม็ด เป็นเวลา 7 วัน) พร้อมสิทธิ์ส่วนลดในร้านค้าประจำวันและสิทธิพิเศษอื่นๆ" },
-        { id: "ff-m2600", name: "Monthly Membership", price: 219000, auto: true, note: "รับเพชรรวม 2,600 เม็ด (500 เม็ดทันที + วันละ 70 เม็ด เป็นเวลา 30 วัน) กล่องสุ่มเครื่องประดับนำโชค 15 กล่อง สิทธิ์ร้านค้ายานพาหนะราคาพิเศษ และสิทธิพิเศษอื่นๆ" }
+        { id: "ff-w200", name: "Weekly Membership Lite", price: 26500, auto: true, thb: 33.84, note: "รับเพชรรวม 200 เม็ด (60 เม็ดทันที + วันละ 20 เม็ด เป็นเวลา 7 วัน)" },
+        { id: "ff-w450", name: "Weekly Membership", price: 49000, auto: true, thb: 66.46, note: "รับเพชรรวม 450 เม็ด (100 เม็ดทันที + วันละ 50 เม็ด เป็นเวลา 7 วัน) พร้อมสิทธิ์ส่วนลดในร้านค้าประจำวันและสิทธิพิเศษอื่นๆ" },
+        { id: "ff-m2600", name: "Monthly Membership", price: 211500, auto: true, thb: 299.39, note: "รับเพชรรวม 2,600 เม็ด (500 เม็ดทันที + วันละ 70 เม็ด เป็นเวลา 30 วัน) กล่องสุ่มเครื่องประดับนำโชค 15 กล่อง สิทธิ์ร้านค้ายานพาหนะราคาพิเศษ และสิทธิพิเศษอื่นๆ" }
       ]},
       { title: "Booyah Pass", items: [
-        { id: "ff-bp", name: "อัปเกรด Booyah Pass", price: 71000, auto: true, note: "ถ้าเปิดสิทธิ์ซีซันนี้แล้ว ซื้อซ้ำจะได้ FF Token 10 เหรียญแทน (ไม่แนะนำให้ซื้อซ้ำในเดือนนี้) รับรางวัลทางกล่องจดหมายในเกม" }
+        { id: "ff-bp", name: "อัปเกรด Booyah Pass", price: 65500, auto: true, thb: 89.74, note: "ถ้าเปิดสิทธิ์ซีซันนี้แล้ว ซื้อซ้ำจะได้ FF Token 10 เหรียญแทน (ไม่แนะนำให้ซื้อซ้ำในเดือนนี้) รับรางวัลทางกล่องจดหมายในเกม" }
       ]},
       { title: "การเติบโต (แลกรับได้ 1 ครั้งต่อไอดี ตรวจสอบในเกมก่อนซื้อว่าแพ็กนี้ยังวางจำหน่าย)", items: [
-        { id: "ff-lv6", name: "การเติบโตระดับ 6", price: 12000, auto: true },
-        { id: "ff-lv10", name: "การเติบโตระดับ 10", price: 19000, auto: true },
-        { id: "ff-lv15", name: "การเติบโตระดับ 15", price: 19000, auto: true },
-        { id: "ff-lv20", name: "การเติบโตระดับ 20", price: 19000, auto: true },
-        { id: "ff-lv25", name: "การเติบโตระดับ 25", price: 19000, auto: true },
-        { id: "ff-lv30", name: "การเติบโตระดับ 30", price: 24000, auto: true }
+        { id: "ff-lv6", name: "การเติบโตระดับ 6", price: 7500, auto: true, thb: 6.66 },
+        { id: "ff-lv10", name: "การเติบโตระดับ 10", price: 14500, auto: true, thb: 16.6 },
+        { id: "ff-lv15", name: "การเติบโตระดับ 15", price: 14500, auto: true, thb: 16.6 },
+        { id: "ff-lv20", name: "การเติบโตระดับ 20", price: 14500, auto: true, thb: 16.6 },
+        { id: "ff-lv25", name: "การเติบโตระดับ 25", price: 14500, auto: true, thb: 16.6 },
+        { id: "ff-lv30", name: "การเติบโตระดับ 30", price: 19000, auto: true, thb: 23.23 }
       ]}
     ]
   },
@@ -36,34 +36,34 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "เพชร (Diamond)", items: [
-        { id: "mlb-86", name: "86 {gem} (78 Diamonds +8 Bonus)", price: 39000, auto: true },
-        { id: "mlb-172", name: "172 {gem} (156 Diamonds +16 Bonus)", price: 70000, auto: true },
-        { id: "mlb-257", name: "257 {gem} (234 Diamonds +23 Bonus)", price: 98000, auto: true },
-        { id: "mlb-343", name: "343 {gem} (312 Diamonds +31 Bonus)", price: 130000, auto: true },
-        { id: "mlb-429", name: "429 {gem} (390 Diamonds +39 Bonus)", price: 161000, auto: true },
-        { id: "mlb-600", name: "600 {gem} (546 Diamonds +54 Bonus)", price: 221000, auto: true },
-        { id: "mlb-706", name: "706 {gem} (625 Diamonds +81 Bonus)", price: 253000, auto: true },
-        { id: "mlb-792", name: "792 {gem} (703 Diamonds +89 Bonus)", price: 284000, auto: true },
-        { id: "mlb-1049", name: "1049 {gem} (937 Diamonds +112 Bonus)", price: 375000, auto: true },
+        { id: "mlb-86", name: "86 {gem} (78 Diamonds +8 Bonus)", price: 33500, auto: true, thb: 44.36 },
+        { id: "mlb-172", name: "172 {gem} (156 Diamonds +16 Bonus)", price: 64000, auto: true, thb: 88.05 },
+        { id: "mlb-257", name: "257 {gem} (234 Diamonds +23 Bonus)", price: 92500, auto: true, thb: 128.69 },
+        { id: "mlb-343", name: "343 {gem} (312 Diamonds +31 Bonus)", price: 123500, auto: true, thb: 173.05 },
+        { id: "mlb-429", name: "429 {gem} (390 Diamonds +39 Bonus)", price: 154000, auto: true, thb: 216.74 },
+        { id: "mlb-600", name: "600 {gem} (546 Diamonds +54 Bonus)", price: 213000, auto: true, thb: 301.74 },
+        { id: "mlb-706", name: "706 {gem} (625 Diamonds +81 Bonus)", price: 244500, auto: true, thb: 347.23 },
+        { id: "mlb-792", name: "792 {gem} (703 Diamonds +89 Bonus)", price: 275500, auto: true, thb: 391.6 },
+        { id: "mlb-1049", name: "1049 {gem} (937 Diamonds +112 Bonus)", price: 365500, auto: true, thb: 520.29 },
         { id: "mlb-1135", name: "1135 {gem} (1015 Diamonds +120 Bonus)", price: 380000 },
-        { id: "mlb-2195", name: "2195 {gem} (1860 Diamonds +335 Bonus)", price: 750000, auto: true },
-        { id: "mlb-3688", name: "3688 {gem} (3099 Diamonds +589 Bonus)", price: 1246000, auto: true },
-        { id: "mlb-5532", name: "5532 {gem} (4649 Diamonds +883 Bonus)", price: 1875000, auto: true },
-        { id: "mlb-9288", name: "9288 {gem} (7740 Diamonds +1548 Bonus)", price: 3111000, auto: true }
+        { id: "mlb-2195", name: "2195 {gem} (1860 Diamonds +335 Bonus)", price: 734500, auto: true, thb: 1049.84 },
+        { id: "mlb-3688", name: "3688 {gem} (3099 Diamonds +589 Bonus)", price: 1223000, auto: true, thb: 1751.22 },
+        { id: "mlb-5532", name: "5532 {gem} (4649 Diamonds +883 Bonus)", price: 1844000, auto: true, thb: 2641.77 },
+        { id: "mlb-9288", name: "9288 {gem} (7740 Diamonds +1548 Bonus)", price: 3062000, auto: true, thb: 4389.82 }
       ]},
       { title: "เติมครั้งแรก (โบนัส x2)", items: [
-        { id: "mlb-f55", name: "50+5 {gem} (เติมครั้งแรกรับโบนัส 50 ตามในเกม)", price: 27000, auto: true },
-        { id: "mlb-f165", name: "150+15 {gem} (เติมครั้งแรกรับโบนัส 150 ตามในเกม)", price: 67000, auto: true },
-        { id: "mlb-f275", name: "250+25 {gem} (เติมครั้งแรกรับโบนัส 250 ตามในเกม)", price: 104000, auto: true },
-        { id: "mlb-f565", name: "500+65 {gem} (เติมครั้งแรกรับโบนัส 500 ตามในเกม)", price: 205000, auto: true }
+        { id: "mlb-f55", name: "50+5 {gem} (เติมครั้งแรกรับโบนัส 50 ตามในเกม)", price: 22500, auto: true, thb: 28.13 },
+        { id: "mlb-f165", name: "150+15 {gem} (เติมครั้งแรกรับโบนัส 150 ตามในเกม)", price: 61500, auto: true, thb: 84.38 },
+        { id: "mlb-f275", name: "250+25 {gem} (เติมครั้งแรกรับโบนัส 250 ตามในเกม)", price: 97500, auto: true, thb: 135.84 },
+        { id: "mlb-f565", name: "500+65 {gem} (เติมครั้งแรกรับโบนัส 500 ตามในเกม)", price: 197000, auto: true, thb: 278.9 }
       ]},
       { title: "แพ็กพิเศษ / รายสัปดาห์", items: [
-        { id: "mlb-elite", name: "Weekly Elite Bundle", price: 27000, auto: true },
-        { id: "mlb-wp1", name: "Diamond Weekly Pass", price: 46000, auto: true },
+        { id: "mlb-elite", name: "Weekly Elite Bundle", price: 22500, auto: true, thb: 28.13 },
+        { id: "mlb-wp1", name: "Diamond Weekly Pass", price: 41000, auto: true, thb: 55.07 },
         { id: "mlb-wp2", name: "Diamond Weekly Pass x2", price: 75000 },
         { id: "mlb-wp3", name: "Diamond Weekly Pass x3", price: 112000 },
-        { id: "mlb-epic", name: "Monthly Epic Bundle", price: 107000, auto: true },
-        { id: "mlb-miya", name: "Twilight Miya Pass", price: 213000, auto: true }
+        { id: "mlb-epic", name: "Monthly Epic Bundle", price: 101500, auto: true, thb: 141.44 },
+        { id: "mlb-miya", name: "Twilight Miya Pass", price: 205000, auto: true, thb: 290.55 }
       ]}
     ]
   },
@@ -73,29 +73,29 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "คูปอง (Coupon)", items: [
-        { id: "rov-11", name: "11 คูปอง", price: 15000, auto: true },
-        { id: "rov-24", name: "24 คูปอง", price: 22000, auto: true },
-        { id: "rov-60", name: "60 คูปอง", price: 43000, auto: true },
-        { id: "rov-110", name: "110 คูปอง", price: 71000, auto: true },
-        { id: "rov-185", name: "185 คูปอง", price: 113000, auto: true },
-        { id: "rov-256", name: "256 คูปอง", price: 156000, auto: true },
-        { id: "rov-295", name: "295 คูปอง", price: 177000, auto: true },
-        { id: "rov-306", name: "306 คูปอง", price: 184000, auto: true },
-        { id: "rov-370", name: "370 คูปอง", price: 219000, auto: true },
-        { id: "rov-504", name: "504 คูปอง", price: 297000, auto: true },
-        { id: "rov-555", name: "555 คูปอง", price: 325000, auto: true },
-        { id: "rov-620", name: "620 คูปอง", price: 360000, auto: true },
-        { id: "rov-704", name: "704 คูปอง", price: 410000, auto: true },
-        { id: "rov-915", name: "915 คูปอง", price: 529000, auto: true },
-        { id: "rov-1240", name: "1,240 คูปอง", price: 713000, auto: true },
-        { id: "rov-1860", name: "1,860 คูปอง", price: 1067000, auto: true },
-        { id: "rov-2480", name: "2,480 คูปอง", price: 1420000, auto: true },
-        { id: "rov-2850", name: "2,850 คูปอง", price: 1631000, auto: true },
-        { id: "rov-3100", name: "3,100 คูปอง", price: 1772000, auto: true },
-        { id: "rov-3720", name: "3,720 คูปอง", price: 2125000, auto: true },
-        { id: "rov-4090", name: "4,090 คูปอง", price: 2337000, auto: true },
-        { id: "rov-5020", name: "5,020 คูปอง", price: 2867000, auto: true },
-        { id: "rov-6200", name: "6,200 คูปอง", price: 3537000, auto: true }
+        { id: "rov-11", name: "11 คูปอง", price: 10000, auto: true, thb: 10.05 },
+        { id: "rov-24", name: "24 คูปอง", price: 17000, auto: true, thb: 20.64 },
+        { id: "rov-60", name: "60 คูปอง", price: 38000, auto: true, thb: 50.27 },
+        { id: "rov-110", name: "110 คูปอง", price: 65500, auto: true, thb: 89.74 },
+        { id: "rov-185", name: "185 คูปอง", price: 107000, auto: true, thb: 149.75 },
+        { id: "rov-256", name: "256 คูปอง", price: 149000, auto: true, thb: 210.07 },
+        { id: "rov-295", name: "295 คูปอง", price: 170000, auto: true, thb: 239.7 },
+        { id: "rov-306", name: "306 คูปอง", price: 176500, auto: true, thb: 249.23 },
+        { id: "rov-370", name: "370 คูปอง", price: 211000, auto: true, thb: 298.97 },
+        { id: "rov-504", name: "504 คูปอง", price: 288000, auto: true, thb: 409.03 },
+        { id: "rov-555", name: "555 คูปอง", price: 316000, auto: true, thb: 449.25 },
+        { id: "rov-620", name: "620 คูปอง", price: 350500, auto: true, thb: 498.99 },
+        { id: "rov-704", name: "704 คูปอง", price: 400000, auto: true, thb: 569.89 },
+        { id: "rov-915", name: "915 คูปอง", price: 517000, auto: true, thb: 738.16 },
+        { id: "rov-1240", name: "1,240 คูปอง", price: 698500, auto: true, thb: 998.51 },
+        { id: "rov-1860", name: "1,860 คูปอง", price: 1046500, auto: true, thb: 1498.02 },
+        { id: "rov-2480", name: "2,480 คูปอง", price: 1395000, auto: true, thb: 1997.54 },
+        { id: "rov-2850", name: "2,850 คูปอง", price: 1603000, auto: true, thb: 2295.98 },
+        { id: "rov-3100", name: "3,100 คูปอง", price: 1742000, auto: true, thb: 2496 },
+        { id: "rov-3720", name: "3,720 คูปอง", price: 2090500, auto: true, thb: 2995.52 },
+        { id: "rov-4090", name: "4,090 คูปอง", price: 2299000, auto: true, thb: 3295.02 },
+        { id: "rov-5020", name: "5,020 คูปอง", price: 2821000, auto: true, thb: 4044.29 },
+        { id: "rov-6200", name: "6,200 คูปอง", price: 3482000, auto: true, thb: 4992.53 }
       ]}
     ]
   },
@@ -104,28 +104,28 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "เพชร (Diamonds)", items: [
-        { id: "mc-5", name: "5 {gem}", price: 9000, auto: true },
-        { id: "mc-11", name: "11 {gem}", price: 12000, auto: true },
-        { id: "mc-22", name: "22 {gem}", price: 15000, auto: true },
-        { id: "mc-56", name: "56 {gem}", price: 27000, auto: true },
-        { id: "mc-112", name: "112 {gem}", price: 47000, auto: true },
-        { id: "mc-223", name: "223 {gem}", price: 83000, auto: true },
-        { id: "mc-336", name: "336 {gem}", price: 127000, auto: true },
-        { id: "mc-570", name: "570 {gem}", price: 203000, auto: true },
-        { id: "mc-1163", name: "1,163 {gem}", price: 398000, auto: true },
-        { id: "mc-2398", name: "2,398 {gem}", price: 790000, auto: true },
-        { id: "mc-6042", name: "6,042 {gem}", price: 1934000, auto: true }
+        { id: "mc-5", name: "5 {gem}", price: 4500, auto: true, thb: 2.8 },
+        { id: "mc-11", name: "11 {gem}", price: 7000, auto: true, thb: 5.93 },
+        { id: "mc-22", name: "22 {gem}", price: 10500, auto: true, thb: 11.06 },
+        { id: "mc-56", name: "56 {gem}", price: 22500, auto: true, thb: 28.1 },
+        { id: "mc-112", name: "112 {gem}", price: 42000, auto: true, thb: 56.2 },
+        { id: "mc-223", name: "223 {gem}", price: 77000, auto: true, thb: 106.46 },
+        { id: "mc-336", name: "336 {gem}", price: 121000, auto: true, thb: 169.49 },
+        { id: "mc-570", name: "570 {gem}", price: 195500, auto: true, thb: 276.85 },
+        { id: "mc-1163", name: "1,163 {gem}", price: 388000, auto: true, thb: 552.86 },
+        { id: "mc-2398", name: "2,398 {gem}", price: 774000, auto: true, thb: 1106.61 },
+        { id: "mc-6042", name: "6,042 {gem}", price: 1902000, auto: true, thb: 2725.28 }
       ]},
       { title: "เติมครั้งแรก (รับได้ 1 ครั้งต่อบัญชี)", items: [
-        { id: "mc-100f", name: "100 {gem} (สำหรับการซื้อครั้งแรก)", price: 27000, auto: true },
-        { id: "mc-300f", name: "300 {gem} (สำหรับการซื้อครั้งแรก)", price: 67000, auto: true },
-        { id: "mc-500f", name: "500 {gem} (สำหรับการซื้อครั้งแรก)", price: 107000, auto: true },
-        { id: "mc-1000f", name: "1,000 {gem} (สำหรับการซื้อครั้งแรก)", price: 206000, auto: true }
+        { id: "mc-100f", name: "100 {gem} (สำหรับการซื้อครั้งแรก)", price: 22500, auto: true, thb: 28.1 },
+        { id: "mc-300f", name: "300 {gem} (สำหรับการซื้อครั้งแรก)", price: 61500, auto: true, thb: 84.35 },
+        { id: "mc-500f", name: "500 {gem} (สำหรับการซื้อครั้งแรก)", price: 100500, auto: true, thb: 140.54 },
+        { id: "mc-1000f", name: "1,000 {gem} (สำหรับการซื้อครั้งแรก)", price: 198000, auto: true, thb: 280.29 }
       ]},
       { title: "แพ็กพิเศษ / รายสัปดาห์", items: [
-        { id: "mc-wp", name: "Weekly Pass 65 บาท", price: 47000, auto: true },
-        { id: "mc-bfd", name: "Battle for Discounts 35 บาท", price: 29000, auto: true },
-        { id: "mc-lukas", name: "Lukas's Battle Bounty 35 บาท", price: 29000, auto: true }
+        { id: "mc-wp", name: "Weekly Pass 65 บาท", price: 41500, auto: true, thb: 55.35 },
+        { id: "mc-bfd", name: "Battle for Discounts 35 บาท", price: 23500, auto: true, thb: 29.79 },
+        { id: "mc-lukas", name: "Lukas's Battle Bounty 35 บาท", price: 23500, auto: true, thb: 29.79 }
       ]}
     ]
   },
@@ -134,37 +134,37 @@ export const PACKS = {
     warn: "{warn} กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
     groups: [
       { title: "VALORANT Points", items: [
-        { id: "vl-475", name: "475 Points", price: 98000, auto: true },
-        { id: "vl-1000", name: "1,000 Points", price: 188000, auto: true },
-        { id: "vl-1475", name: "1,475 Points", price: 280000, auto: true },
-        { id: "vl-2050", name: "2,050 Points", price: 369000, auto: true },
-        { id: "vl-2525", name: "2,525 Points", price: 462000, auto: true },
-        { id: "vl-3050", name: "3,050 Points", price: 553000, auto: true },
-        { id: "vl-3650", name: "3,650 Points", price: 648000, auto: true },
-        { id: "vl-4100", name: "4,100 Points", price: 735000, auto: true },
-        { id: "vl-4125", name: "4,125 Points", price: 742000, auto: true },
-        { id: "vl-4650", name: "4,650 Points", price: 833000, auto: true },
-        { id: "vl-5350", name: "5,350 Points", price: 926000, auto: true },
-        { id: "vl-5825", name: "5,825 Points", price: 1022000, auto: true },
-        { id: "vl-6350", name: "6,350 Points", price: 1113000, auto: true },
-        { id: "vl-6825", name: "6,825 Points", price: 1204000, auto: true },
-        { id: "vl-7150", name: "7,150 Points", price: 1281000, auto: true },
-        { id: "vl-7400", name: "7,400 Points", price: 1295000, auto: true },
-        { id: "vl-7875", name: "7,875 Points", price: 1386000, auto: true },
-        { id: "vl-8200", name: "8,200 Points", price: 1463000, auto: true },
-        { id: "vl-8400", name: "8,400 Points", price: 1477000, auto: true },
-        { id: "vl-8750", name: "8,750 Points", price: 1561000, auto: true },
-        { id: "vl-9000", name: "9,000 Points", price: 1575000, auto: true },
-        { id: "vl-9475", name: "9,475 Points", price: 1666000, auto: true },
-        { id: "vl-9800", name: "9,800 Points", price: 1742000, auto: true },
-        { id: "vl-10000", name: "10,000 Points", price: 1756000, auto: true },
-        { id: "vl-11000", name: "11,000 Points", price: 1845000, auto: true },
-        { id: "vl-12000", name: "12,000 Points", price: 2036000, auto: true },
-        { id: "vl-13050", name: "13,050 Points", price: 2218000, auto: true },
-        { id: "vl-14650", name: "14,650 Points", price: 2498000, auto: true },
-        { id: "vl-16350", name: "16,350 Points", price: 2778000, auto: true },
-        { id: "vl-22000", name: "22,000 Points", price: 3701000, auto: true },
-        { id: "vl-33000", name: "33,000 Points", price: 5548000, auto: true }
+        { id: "vl-475", name: "475 Points", price: 92000, auto: true, thb: 127.95 },
+        { id: "vl-1000", name: "1,000 Points", price: 181000, auto: true, thb: 255.9 },
+        { id: "vl-1475", name: "1,475 Points", price: 271500, auto: true, thb: 385.91 },
+        { id: "vl-2050", name: "2,050 Points", price: 359500, auto: true, thb: 511.79 },
+        { id: "vl-2525", name: "2,525 Points", price: 451000, auto: true, thb: 643.18 },
+        { id: "vl-3050", name: "3,050 Points", price: 540500, auto: true, thb: 771.82 },
+        { id: "vl-3650", name: "3,650 Points", price: 634000, auto: true, thb: 905.48 },
+        { id: "vl-4100", name: "4,100 Points", price: 720000, auto: true, thb: 1029.09 },
+        { id: "vl-4125", name: "4,125 Points", price: 727000, auto: true, thb: 1038.99 },
+        { id: "vl-4650", name: "4,650 Points", price: 816500, auto: true, thb: 1167.62 },
+        { id: "vl-5350", name: "5,350 Points", price: 908000, auto: true, thb: 1299.17 },
+        { id: "vl-5825", name: "5,825 Points", price: 1002500, auto: true, thb: 1434.79 },
+        { id: "vl-6350", name: "6,350 Points", price: 1092500, auto: true, thb: 1563.43 },
+        { id: "vl-6825", name: "6,825 Points", price: 1182000, auto: true, thb: 1692.06 },
+        { id: "vl-7150", name: "7,150 Points", price: 1258000, auto: true, thb: 1800.91 },
+        { id: "vl-7400", name: "7,400 Points", price: 1271500, auto: true, thb: 1820.7 },
+        { id: "vl-7875", name: "7,875 Points", price: 1361000, auto: true, thb: 1949.34 },
+        { id: "vl-8200", name: "8,200 Points", price: 1437000, auto: true, thb: 2058.18 },
+        { id: "vl-8400", name: "8,400 Points", price: 1451000, auto: true, thb: 2077.97 },
+        { id: "vl-8750", name: "8,750 Points", price: 1533500, auto: true, thb: 2196.71 },
+        { id: "vl-9000", name: "9,000 Points", price: 1547500, auto: true, thb: 2216.5 },
+        { id: "vl-9475", name: "9,475 Points", price: 1637000, auto: true, thb: 2345.14 },
+        { id: "vl-9800", name: "9,800 Points", price: 1713000, auto: true, thb: 2453.99 },
+        { id: "vl-10000", name: "10,000 Points", price: 1726500, auto: true, thb: 2473.78 },
+        { id: "vl-11000", name: "11,000 Points", price: 1813500, auto: true, thb: 2598.34 },
+        { id: "vl-12000", name: "12,000 Points", price: 2002500, auto: true, thb: 2869.58 },
+        { id: "vl-13050", name: "13,050 Points", price: 2182000, auto: true, thb: 3126.85 },
+        { id: "vl-14650", name: "14,650 Points", price: 2457500, auto: true, thb: 3522.66 },
+        { id: "vl-16350", name: "16,350 Points", price: 2733500, auto: true, thb: 3918.46 },
+        { id: "vl-22000", name: "22,000 Points", price: 3644000, auto: true, thb: 5224.62 },
+        { id: "vl-33000", name: "33,000 Points", price: 5464500, auto: true, thb: 7836.92 }
       ]}
     ]
   },
@@ -173,18 +173,18 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "Heart Diamond", items: [
-        { id: "ht-20", name: "20 Heart Diamond", price: 18000, auto: true },
-        { id: "ht-60", name: "60 Heart Diamond (แพ็ก 33 บาท)", price: 32000, auto: true },
-        { id: "ht-320", name: "320 Heart Diamond", price: 131000, auto: true },
-        { id: "ht-730", name: "730 Heart Diamond (แพ็ก 339 บาท)", price: 255000, auto: true },
-        { id: "ht-1370", name: "1,370 Heart Diamond (แพ็ก 639 บาท)", price: 474000, auto: true },
-        { id: "ht-2130", name: "2,130 Heart Diamond (แพ็ก 990 บาท)", price: 730000, auto: true },
-        { id: "ht-3550", name: "3,550 Heart Diamond (แพ็ก 1,650 บาท)", price: 1211000, auto: true },
-        { id: "ht-7050", name: "7,050 Heart Diamond (แพ็ก 3,190 บาท)", price: 2335000, auto: true }
+        { id: "ht-20", name: "20 Heart Diamond", price: 13500, auto: true, thb: 15.45 },
+        { id: "ht-60", name: "60 Heart Diamond (แพ็ก 33 บาท)", price: 26500, auto: true, thb: 34.02 },
+        { id: "ht-320", name: "320 Heart Diamond", price: 124500, auto: true, thb: 174.35 },
+        { id: "ht-730", name: "730 Heart Diamond (แพ็ก 339 บาท)", price: 246500, auto: true, thb: 349.77 },
+        { id: "ht-1370", name: "1,370 Heart Diamond (แพ็ก 639 บาท)", price: 462000, auto: true, thb: 659.32 },
+        { id: "ht-2130", name: "2,130 Heart Diamond (แพ็ก 990 บาท)", price: 714500, auto: true, thb: 1021.52 },
+        { id: "ht-3550", name: "3,550 Heart Diamond (แพ็ก 1,650 บาท)", price: 1189500, auto: true, thb: 1702.54 },
+        { id: "ht-7050", name: "7,050 Heart Diamond (แพ็ก 3,190 บาท)", price: 2296500, auto: true, thb: 3291.58 }
       ]},
       { title: "สมาชิก GAMG", items: [
-        { id: "ht-junior", name: "GAMG Junior Membership", price: 21000, auto: true },
-        { id: "ht-formal", name: "GAMG Formal Membership", price: 80000, auto: true }
+        { id: "ht-junior", name: "GAMG Junior Membership", price: 16500, auto: true, thb: 19.58 },
+        { id: "ht-formal", name: "GAMG Formal Membership", price: 74000, auto: true, thb: 102.13 }
       ]}
     ]
   },
@@ -194,14 +194,14 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "CP (COD Points)", items: [
-        { id: "cod-48", name: "48 CP", price: 22000, auto: true },
-        { id: "cod-126", name: "126 CP", price: 43000, auto: true },
-        { id: "cod-227", name: "227 CP", price: 71000, auto: true },
-        { id: "cod-252", name: "252 CP", price: 78000, auto: true },
-        { id: "cod-378", name: "378 CP", price: 114000, auto: true },
-        { id: "cod-792", name: "792 CP", price: 220000, auto: true },
-        { id: "cod-1440", name: "1,440 CP", price: 362000, auto: true },
-        { id: "cod-3000", name: "3,000 CP", price: 716000, auto: true }
+        { id: "cod-48", name: "48 CP", price: 16500, auto: true, thb: 20.05 },
+        { id: "cod-126", name: "126 CP", price: 37500, auto: true, thb: 50.11 },
+        { id: "cod-227", name: "227 CP", price: 65500, auto: true, thb: 90.22 },
+        { id: "cod-252", name: "252 CP", price: 72500, auto: true, thb: 100.27 },
+        { id: "cod-378", name: "378 CP", price: 107500, auto: true, thb: 150.38 },
+        { id: "cod-792", name: "792 CP", price: 212500, auto: true, thb: 300.82 },
+        { id: "cod-1440", name: "1,440 CP", price: 352000, auto: true, thb: 501.37 },
+        { id: "cod-3000", name: "3,000 CP", price: 701500, auto: true, thb: 1002.74 }
       ]}
     ]
   },
@@ -210,12 +210,12 @@ export const PACKS = {
     warn: "{warn} กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
     groups: [
       { title: "Wild Cores", items: [
-        { id: "wr-425", name: "425 Cores", price: 114000, auto: true },
-        { id: "wr-1000", name: "1,000 Cores", price: 249000, auto: true },
-        { id: "wr-1850", name: "1,850 Cores", price: 434000, auto: true },
-        { id: "wr-3275", name: "3,275 Cores", price: 754000, auto: true },
-        { id: "wr-4800", name: "4,800 Cores", price: 1074000, auto: true },
-        { id: "wr-10000", name: "10,000 Cores", price: 2140000, auto: true }
+        { id: "wr-425", name: "425 Cores", price: 108000, auto: true, thb: 150.81 },
+        { id: "wr-1000", name: "1,000 Cores", price: 241000, auto: true, thb: 341.83 },
+        { id: "wr-1850", name: "1,850 Cores", price: 423000, auto: true, thb: 603.23 },
+        { id: "wr-3275", name: "3,275 Cores", price: 738500, auto: true, thb: 1055.65 },
+        { id: "wr-4800", name: "4,800 Cores", price: 1053500, auto: true, thb: 1508.08 },
+        { id: "wr-10000", name: "10,000 Cores", price: 2104500, auto: true, thb: 3016.16 }
       ]}
     ]
   },
@@ -225,12 +225,12 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "UC (Unknown Cash)", items: [
-        { id: "pubg-60", name: "60 UC", price: 31000, auto: true },
-        { id: "pubg-325", name: "325 UC", price: 124000, auto: true },
-        { id: "pubg-660", name: "660 UC", price: 240000, auto: true },
-        { id: "pubg-1800", name: "1,800 UC", price: 588000, auto: true },
-        { id: "pubg-3850", name: "3,850 UC", price: 1168000, auto: true },
-        { id: "pubg-8100", name: "8,100 UC", price: 2328000, auto: true }
+        { id: "pubg-60", name: "60 UC", price: 25500, auto: true, thb: 32.81 },
+        { id: "pubg-325", name: "325 UC", price: 117000, auto: true, thb: 164.14 },
+        { id: "pubg-660", name: "660 UC", price: 231500, auto: true, thb: 328.28 },
+        { id: "pubg-1800", name: "1,800 UC", price: 574500, auto: true, thb: 820.71 },
+        { id: "pubg-3850", name: "3,850 UC", price: 1146500, auto: true, thb: 1641.42 },
+        { id: "pubg-8100", name: "8,100 UC", price: 2290500, auto: true, thb: 3282.85 }
       ]}
     ]
   },
@@ -240,23 +240,23 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "Genesis Crystals (ใช้ในเกมหลัก แลกเป็น Primogems)", items: [
-        { id: "gi-gc60", name: "60 Genesis Crystals", price: 31000, auto: true },
-        { id: "gi-gc330", name: "330 Genesis Crystals (300+30)", price: 128000, auto: true },
-        { id: "gi-gc1090", name: "1,090 Genesis Crystals (980+110)", price: 377000, auto: true },
-        { id: "gi-gc2240", name: "2,240 Genesis Crystals (1,980+260)", price: 748000, auto: true },
-        { id: "gi-gc3880", name: "3,880 Genesis Crystals (3,280+600)", price: 1220000, auto: true },
-        { id: "gi-gc8080", name: "8,080 Genesis Crystals (6,480+1,600)", price: 2499000, auto: true }
+        { id: "gi-gc60", name: "60 Genesis Crystals", price: 26000, auto: true, thb: 33.34 },
+        { id: "gi-gc330", name: "330 Genesis Crystals (300+30)", price: 121500, auto: true, thb: 170.49 },
+        { id: "gi-gc1090", name: "1,090 Genesis Crystals (980+110)", price: 367000, auto: true, thb: 522.91 },
+        { id: "gi-gc2240", name: "2,240 Genesis Crystals (1,980+260)", price: 733000, auto: true, thb: 1047.72 },
+        { id: "gi-gc3880", name: "3,880 Genesis Crystals (3,280+600)", price: 1197500, auto: true, thb: 1714.45 },
+        { id: "gi-gc8080", name: "8,080 Genesis Crystals (6,480+1,600)", price: 2458500, auto: true, thb: 3524.14 }
       ]},
       { title: "พรแห่งดวงจันทร์", items: [
-        { id: "gi-welkin", name: "พรแห่งดวงจันทร์ (Blessing of the Welkin Moon)", price: 128000, auto: true }
+        { id: "gi-welkin", name: "พรแห่งดวงจันทร์ (Blessing of the Welkin Moon)", price: 121500, auto: true, thb: 170.49 }
       ]},
       { title: "Chronal Nexus (ใช้ในโหมด Miliastra Wonderland เท่านั้น ไม่ใช่ Genesis Crystals)", items: [
-        { id: "gi-cn60", name: "60 Chronal Nexus", price: 31000, auto: true },
-        { id: "gi-cn330", name: "330 Chronal Nexus (300+30)", price: 128000, auto: true },
-        { id: "gi-cn1090", name: "1,090 Chronal Nexus (980+110)", price: 377000, auto: true },
-        { id: "gi-cn2240", name: "2,240 Chronal Nexus (1,980+260)", price: 748000, auto: true },
-        { id: "gi-cn3880", name: "3,880 Chronal Nexus (3,280+600)", price: 1220000, auto: true },
-        { id: "gi-cn8080", name: "8,080 Chronal Nexus (6,480+1,600)", price: 2499000, auto: true }
+        { id: "gi-cn60", name: "60 Chronal Nexus", price: 26000, auto: true, thb: 33.34 },
+        { id: "gi-cn330", name: "330 Chronal Nexus (300+30)", price: 121500, auto: true, thb: 170.49 },
+        { id: "gi-cn1090", name: "1,090 Chronal Nexus (980+110)", price: 367000, auto: true, thb: 522.91 },
+        { id: "gi-cn2240", name: "2,240 Chronal Nexus (1,980+260)", price: 733000, auto: true, thb: 1047.72 },
+        { id: "gi-cn3880", name: "3,880 Chronal Nexus (3,280+600)", price: 1197500, auto: true, thb: 1714.45 },
+        { id: "gi-cn8080", name: "8,080 Chronal Nexus (6,480+1,600)", price: 2458500, auto: true, thb: 3524.14 }
       ]}
     ]
   },
@@ -266,11 +266,11 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "การ์ดและแพ็ก", items: [
-        { id: "ss-weekly", name: "Weekly Card 36 บาท", price: 31000, auto: true },
-        { id: "ss-pass", name: "SUPER PASS 180 บาท", price: 126000, auto: true },
-        { id: "ss-bundle", name: "SUPER PASS BUNDLE 343 บาท", price: 233000, auto: true },
-        { id: "ss-monthly", name: "Monthly Card 361 บาท", price: 245000, auto: true },
-        { id: "ss-vip", name: "Super VIP Card 415 บาท", price: 281000, auto: true }
+        { id: "ss-weekly", name: "Weekly Card 36 บาท", price: 26000, auto: true, thb: 33.5 },
+        { id: "ss-pass", name: "SUPER PASS 180 บาท", price: 119500, auto: true, thb: 167.63 },
+        { id: "ss-bundle", name: "SUPER PASS BUNDLE 343 บาท", price: 225500, auto: true, thb: 319.39 },
+        { id: "ss-monthly", name: "Monthly Card 361 บาท", price: 237000, auto: true, thb: 336.17 },
+        { id: "ss-vip", name: "Super VIP Card 415 บาท", price: 272000, auto: true, thb: 386.49 }
       ]}
     ]
   },
@@ -280,20 +280,20 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "แพ็กพิเศษ / บัตร", items: [
-        { id: "rm-starter", name: "แพ็กพิเศษสำหรับมือใหม่ 11 บาท", price: 15000, auto: true },
-        { id: "rm-weekly", name: "บัตรรายสัปดาห์ 33 บาท", price: 30000, auto: true },
-        { id: "rm-fund", name: "กองทุนพัฒนา 210 บาท", price: 152000, auto: true },
-        { id: "rm-season", name: "สัญญาซีซั่นพิเศษ 309 บาท", price: 220000, auto: true }
+        { id: "rm-starter", name: "แพ็กพิเศษสำหรับมือใหม่ 11 บาท", price: 10000, auto: true, thb: 10.69 },
+        { id: "rm-weekly", name: "บัตรรายสัปดาห์ 33 บาท", price: 25000, auto: true, thb: 32.12 },
+        { id: "rm-fund", name: "กองทุนพัฒนา 210 บาท", price: 145000, auto: true, thb: 204.46 },
+        { id: "rm-season", name: "สัญญาซีซั่นพิเศษ 309 บาท", price: 212500, auto: true, thb: 300.82 }
       ]},
       { title: "Gems", items: [
-        { id: "rm-221", name: "221 Gems", price: 76000, auto: true },
-        { id: "rm-368", name: "368 Gems", price: 120000, auto: true },
-        { id: "rm-735", name: "735 Gems", price: 234000, auto: true },
-        { id: "rm-1050", name: "1,050 Gems", price: 337000, auto: true },
-        { id: "rm-1470", name: "1,470 Gems", price: 468000, auto: true },
-        { id: "rm-2205", name: "2,205 Gems", price: 695000, auto: true },
-        { id: "rm-3570", name: "3,570 Gems", price: 1102000, auto: true },
-        { id: "rm-6930", name: "6,930 Gems", price: 2135000, auto: true }
+        { id: "rm-221", name: "221 Gems", price: 70000, auto: true, thb: 96.36 },
+        { id: "rm-368", name: "368 Gems", price: 113500, auto: true, thb: 158.69 },
+        { id: "rm-735", name: "735 Gems", price: 226000, auto: true, thb: 320.29 },
+        { id: "rm-1050", name: "1,050 Gems", price: 327500, auto: true, thb: 466.34 },
+        { id: "rm-1470", name: "1,470 Gems", price: 456500, auto: true, thb: 651.33 },
+        { id: "rm-2205", name: "2,205 Gems", price: 680500, auto: true, thb: 972.63 },
+        { id: "rm-3570", name: "3,570 Gems", price: 1081500, auto: true, thb: 1548.08 },
+        { id: "rm-6930", name: "6,930 Gems", price: 2099500, auto: true, thb: 3008.54 }
       ]}
     ]
   },
