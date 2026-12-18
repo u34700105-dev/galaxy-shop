@@ -387,6 +387,164 @@ export const PACKS = {
       ]}
     ]
   },
+  dragonraja: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "Coupons", items: [
+        { id: "dr-66", name: "66 Coupons", price: 21000, thb: 26.35 },
+        { id: "dr-264", name: "264 Coupons", price: 75000, thb: 103.87 },
+        { id: "dr-if1", name: "Investment Fund", price: 270000, thb: 383.53 },
+        { id: "dr-1098", name: "1,098 Coupons", price: 274500, thb: 389.88 },
+        { id: "dr-ifi1", name: "Investment Fund II", price: 359000, thb: 511.37 },
+        { id: "dr-2246", name: "2,246 Coupons", price: 545500, thb: 779.01 },
+        { id: "dr-3768", name: "3,768 Coupons", price: 907500, thb: 1298.38 },
+        { id: "dr-7546", name: "7,546 Coupons", price: 1812500, thb: 2596.8 },
+        { id: "dr-15092", name: "15,092 Coupons", price: 3622000, thb: 5193.61 }
+      ]}
+    ]
+  },
+  lor: {
+    idLabel: "Riot ID (ชื่อ#แท็ก)",
+    warn: "{warn} กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
+    groups: [
+      { title: "Coins", items: [
+        { id: "lr-475", name: "475 Coins", price: 108000, thb: 150.81 },
+        { id: "lr-1000", name: "1,000 Coins", price: 213000, thb: 301.62 },
+        { id: "lr-2050", name: "2,050 Coins", price: 423000, thb: 603.23 },
+        { id: "lr-3650", name: "3,650 Coins", price: 738500, thb: 1055.65 },
+        { id: "lr-5350", name: "5,350 Coins", price: 1018500, thb: 1457.81 },
+        { id: "lr-11000", name: "11,000 Coins", price: 2034500, thb: 2915.62 }
+      ]}
+    ]
+  },
+  sausage: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "Candies", items: [
+        { id: "sm-61", name: "61 Candies", price: 24000, thb: 30.53 },
+        { id: "sm-318", name: "318 Candies", price: 111500, thb: 156.26 },
+        { id: "sm-686", name: "686 Candies", price: 215000, thb: 304.68 },
+        { id: "sm-1378", name: "1,378 Candies", price: 446500, thb: 636.46 },
+        { id: "sm-2118", name: "2,118 Candies", price: 672000, thb: 960.41 },
+        { id: "sm-3548", name: "3,548 Candies", price: 1098000, thb: 1571.58 },
+        { id: "sm-7108", name: "7,108 Candies", price: 2254000, thb: 3230.46 }
+      ]}
+    ]
+  },
+  diablo: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "Eternal Orbs", items: [
+        { id: "db-60", name: "60 Eternal Orbs", price: 25000, thb: 31.7 },
+        { id: "db-320", name: "320 Eternal Orbs", price: 114000, thb: 159.91 },
+        { id: "db-650", name: "650 Eternal Orbs", price: 226000, thb: 320.14 },
+        { id: "db-1650", name: "1,650 Eternal Orbs", price: 561000, thb: 800.87 },
+        { id: "db-3450", name: "3,450 Eternal Orbs", price: 1119500, thb: 1602.11 },
+        { id: "db-7200", name: "7,200 Eternal Orbs", price: 2197000, thb: 3148.44 }
+      ]}
+    ]
+  },
+  tft: {
+    idLabel: "Riot ID (ชื่อ#แท็ก)",
+    warn: "{warn} กรอก Riot ID ให้ครบทั้งชื่อและแท็ก เช่น Name#TH1 ตรวจสอบตัวพิมพ์ใหญ่เล็กให้ตรงกับในเกม หากกรอกผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้",
+    groups: [
+      { title: "TFT Coins", items: [
+        { id: "tf-575", name: "575 TFT Coins", price: 94000, thb: 130.7 },
+        { id: "tf-1380", name: "1,380 TFT Coins", price: 206000, thb: 291.56 },
+        { id: "tf-2800", name: "2,800 TFT Coins", price: 395000, thb: 563.02 },
+        { id: "tf-4500", name: "4,500 TFT Coins", price: 626500, thb: 894.79 },
+        { id: "tf-6500", name: "6,500 TFT Coins", price: 878500, thb: 1256.73 },
+        { id: "tf-13500", name: "13,500 TFT Coins", price: 1789500, thb: 2563.73 }
+      ]}
+    ]
+  },
+  zepeto: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "ZEMS", items: [
+        { id: "zm7", name: "7 ZEMS", price: 11000, thb: 11.85 },
+        { id: "zm14", name: "14 ZEMS", price: 19500, thb: 23.71 },
+        { id: "zm28", name: "28 ZEMS", price: 35000, thb: 46.19 },
+        { id: "zm58", name: "58 ZEMS", price: 67000, thb: 91.86 },
+        { id: "zm128", name: "128 ZEMS", price: 142500, thb: 200.87 },
+        { id: "zm323", name: "323 ZEMS", price: 355500, thb: 506.08 },
+        { id: "zm1000", name: "1000 ZEMS", price: 1058500, thb: 1514.8 }
+      ]},
+      { title: "COINS", items: [
+        { id: "zc4680", name: "4,680 COINS", price: 19500, thb: 23.71 },
+        { id: "zc9600", name: "9,600 COINS", price: 35000, thb: 46.19 },
+        { id: "zc25200", name: "25,200 COINS", price: 83000, thb: 114.93 },
+        { id: "zc40700", name: "40,700 COINS", price: 131000, thb: 183.72 },
+        { id: "zc110000", name: "110,000 COINS", price: 343500, thb: 488.93 },
+        { id: "zc300000", name: "300,000 COINS", price: 913000, thb: 1306.15 }
+      ]}
+    ]
+  },
+  undawn: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "RC", items: [
+        { id: "ud55", name: "55 RC", price: 16500, thb: 20.05 },
+        { id: "ud138", name: "138 RC", price: 37500, thb: 50.11 },
+        { id: "ud253", name: "253 RC", price: 65500, thb: 90.22 },
+        { id: "ud440", name: "440 RC", price: 107500, thb: 150.38 },
+        { id: "ud880", name: "880 RC", price: 212500, thb: 300.82 },
+        { id: "ud1485", name: "1,485 RC", price: 352000, thb: 501.37 },
+        { id: "ud2970", name: "2,970 RC", price: 701500, thb: 1002.74 },
+        { id: "ud4510", name: "4,510 RC", price: 1051000, thb: 1504.11 },
+        { id: "ud6050", name: "6,050 RC", price: 1400500, thb: 2005.48 },
+        { id: "ud9218", name: "9,218 RC", price: 2099000, thb: 3008.22 },
+        { id: "ud15642", name: "15,642 RC", price: 3497000, thb: 5013.7 }
+      ]},
+      { title: "คูปอง / กองทุน / แพ็กพิเศษ", items: [
+        { id: "udw79", name: "คูปองเสบียงรายสัปดาห์ 79 บาท", price: 58000, thb: 79.21 },
+        { id: "udm129", name: "คูปองเสบียงรายเดือน 129 บาท", price: 93000, thb: 129.32 },
+        { id: "udp239", name: "แพ็กเตรียม 239 บาท", price: 170000, thb: 239.65 },
+        { id: "udg269", name: "กองทุนเติบโต 269 บาท", price: 190500, thb: 269.71 },
+        { id: "ude349", name: "กองทุนอีลีท 349 บาท", price: 246500, thb: 349.93 },
+        { id: "udag379", name: "Advanced Glory Pass 379 บาท", price: 267500, thb: 380.04 },
+        { id: "udace379", name: "Ace Fund 379 บาท", price: 267500, thb: 380.04 }
+      ]}
+    ]
+  },
+  afkjourney: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "Dragon Crystals", items: [
+        { id: "af21", name: "21 Dragon Crystals", price: 24500, thb: 30.9 },
+        { id: "af126", name: "126 Dragon Crystals", price: 113000, thb: 158.16 },
+        { id: "af588", name: "588 Dragon Crystals", price: 451500, thb: 644.19 },
+        { id: "af1554", name: "1,554 Dragon Crystals", price: 1111500, thb: 1590.62 },
+        { id: "af3150", name: "3,150 Dragon Crystals", price: 2281500, thb: 3269.62 }
+      ]},
+      { title: "แพ็กพิเศษ", items: [
+        { id: "afc179", name: "Esperia Monthly - Classic Gazette 179 บาท", price: 113000, thb: 158.16 },
+        { id: "afp549", name: "Esperia Monthly - Premium Gazette 549 บาท", price: 341000, thb: 485.12 },
+        { id: "afg1100", name: "Growth Bundle 1,100 บาท", price: 680000, thb: 972.05 }
+      ]}
+    ]
+  },
+  ldspace: {
+    idLabel: "UID (เลขไอดีผู้เล่น)",
+    warn: "⚠️ เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
+    groups: [
+      { title: "Crystals", items: [
+        { id: "ld300", name: "300 Crystals+30 Diamonds", price: 112000, thb: 156.89 },
+        { id: "ld3280", name: "3280 Crystals+720 Diamonds", price: 1096000, thb: 1568.98 },
+        { id: "ld6480", name: "6480 Crystals+1600 Diamonds", price: 2195000, thb: 3145.85 }
+      ]},
+      { title: "แพ็กพิเศษ", items: [
+        { id: "ldau199", name: "Aurum Pass 30 วัน 199 บาท", price: 112000, thb: 156.89 },
+        { id: "ldcp699", name: "Companionship Pack 699 บาท", price: 387000, thb: 551.11 }
+      ]}
+    ]
+  },
   throwfood: {
     intro: "เกม Roblox: Throw Food For Animals",
     empty: "เร็วๆ นี้ กำลังเตรียมสินค้า",
