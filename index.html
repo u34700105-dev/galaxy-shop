@@ -333,6 +333,7 @@ html.dark body{background:#000}
 
   <button class="btn" id="go" type="button">เข้าสู่ระบบ</button>
   <p class="msg" id="msg" role="status"></p>
+  <button type="button" class="pvlnk" id="forgot">ลืมรหัสผ่าน? รีเซ็ตด้วย SMS</button>
 
   <div class="or">หรือ สมัครผ่านช่องทางอื่น</div>
   <div class="alt">
@@ -404,7 +405,7 @@ html.dark body{background:#000}
 </div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,RecaptchaVerifier,linkWithPhoneNumber} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,RecaptchaVerifier,linkWithPhoneNumber,signInWithPhoneNumber,updatePassword} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,doc,setDoc,serverTimestamp,onSnapshot,collection,addDoc,query,where,runTransaction,updateDoc,increment,getDoc,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const {PACKS,findPack}=await import("./packs.js?t="+Date.now());
 const cfgNum = (v, d, z) => { if (v === undefined || v === null || v === '') return d; const n = Number(v); return Number.isFinite(n) && (z ? n >= 0 : n > 0) ? n : d; };
@@ -1007,6 +1008,85 @@ function openPhoneVerify(note){
   }
   document.body.appendChild(ov);step1();
 }
+// ===== ลืมรหัสผ่าน: ยืนยันเบอร์ด้วย SMS แล้วตั้งรหัสผ่านใหม่ (ใช้ได้เฉพาะบัญชีที่ผูกเบอร์ไว้แล้ว) =====
+let pwReset=false;
+function openPwReset(){
+  if($('pvo'))return;
+  const ov=el('div','pvo');ov.id='pvo';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','รีเซ็ตรหัสผ่าน');
+  const box=el('div','pvb');ov.appendChild(box);
+  let vf=null,rcEl=null,conf=null,e164='',timer=null,usr=null;
+  const clearVf=()=>{try{vf&&vf.clear()}catch(e){}vf=null;if(rcEl){rcEl.remove();rcEl=null}};
+  const close=()=>{clearInterval(timer);clearVf();ov.remove()};
+  box.appendChild(el('h3','pvh','ลืมรหัสผ่าน'));
+  box.appendChild(el('p','pvt','ใช้ได้เมื่อเคยยืนยันเบอร์โทรกับบัญชีนี้ไว้แล้ว ถ้าไม่เคยยืนยันเบอร์ ให้ทักแอดมิน'));
+  const body=el('div','pvbody');box.appendChild(body);
+  const msg=el('p','pvm','');msg.setAttribute('role','status');box.appendChild(msg);
+  const cx=el('button','pvlnk','ปิด');cx.type='button';cx.onclick=()=>{pwReset=false;close()};box.appendChild(cx);
+  const say=(t,bad)=>{msg.className='pvm'+(bad?' err':'');msg.textContent=t};
+  async function sendCode(n){
+    clearVf();rcEl=document.createElement('div');box.appendChild(rcEl);
+    vf=new RecaptchaVerifier(auth,rcEl,{size:'invisible'});
+    conf=await signInWithPhoneNumber(auth,n,vf);e164=n;
+  }
+  function step1(){
+    body.textContent='';
+    const row=el('div','pvrow');const sel=document.createElement('select');sel.className='pvsel';sel.setAttribute('aria-label','รหัสประเทศ');
+    [['856','ลาว +856'],['66','ไทย +66']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)});
+    const inp=document.createElement('input');inp.type='tel';inp.inputMode='numeric';inp.maxLength=16;inp.className='pvin';inp.placeholder='เบอร์ที่เคยยืนยันไว้';inp.autocomplete='tel-national';inp.setAttribute('aria-label','เบอร์โทร');
+    row.appendChild(sel);row.appendChild(inp);body.appendChild(row);
+    const go=el('button','pvgo','ส่งรหัส SMS');go.type='button';body.appendChild(go);
+    go.onclick=async()=>{const n=toE164(inp.value,sel.value);if(!n){say('เบอร์โทรไม่ถูกต้อง ตรวจสอบอีกครั้ง',1);return}
+      go.disabled=true;say('กำลังส่งรหัส SMS...');
+      try{await sendCode(n);step2()}catch(e){say(pvErr(e),1);clearVf()}
+      go.disabled=false};
+    setTimeout(()=>inp.focus(),50);
+  }
+  function step2(){
+    body.textContent='';say('ส่งรหัสแล้ว กรุณากรอกรหัส 6 หลักจาก SMS');
+    body.appendChild(el('p','pvt','ส่งไปที่ '+e164));
+    const inp=document.createElement('input');inp.type='text';inp.inputMode='numeric';inp.maxLength=6;inp.autocomplete='one-time-code';inp.className='pvin pvcode';inp.placeholder='รหัส 6 หลัก';inp.setAttribute('aria-label','รหัส SMS');body.appendChild(inp);
+    const ok=el('button','pvgo','ยืนยัน');ok.type='button';body.appendChild(ok);
+    const rs=el('button','pvlnk','ส่งรหัสอีกครั้ง');rs.type='button';const ch=el('button','pvlnk','เปลี่ยนเบอร์');ch.type='button';
+    const lr=el('div','pvlr');lr.appendChild(rs);lr.appendChild(ch);body.appendChild(lr);
+    let left=60;const tick=()=>{rs.disabled=left>0;rs.textContent=left>0?'ส่งรหัสอีกครั้ง ('+left+')':'ส่งรหัสอีกครั้ง';if(left>0)left--};tick();clearInterval(timer);timer=setInterval(tick,1000);
+    rs.onclick=async()=>{rs.disabled=true;say('กำลังส่งรหัสใหม่...');try{await sendCode(e164);left=60;say('ส่งรหัสใหม่แล้ว')}catch(e){say(pvErr(e),1);clearVf()}};
+    ch.onclick=()=>{clearInterval(timer);step1();say('')};
+    ok.onclick=async()=>{const c=inp.value.replace(/\D/g,'');if(c.length!==6){say('กรุณากรอกรหัส 6 หลัก',1);return}
+      ok.disabled=true;say('กำลังตรวจรหัส...');pwReset=true;
+      try{
+        const cred=await conf.confirm(c);usr=cred.user;
+        const s=await getDoc(doc(db,'users',usr.uid));
+        if(!s.exists()){
+          /* เบอร์นี้ไม่ได้ผูกกับบัญชีร้าน: Firebase สร้างบัญชีเปล่าให้ ต้องลบทิ้ง */
+          try{await usr.delete()}catch(e){try{await signOut(auth)}catch(e2){}}
+          usr=null;pwReset=false;ok.disabled=false;
+          say('เบอร์นี้ยังไม่เคยยืนยันกับบัญชีใดเลย กรุณาทักแอดมินเพื่อช่วยรีเซ็ต',1);return;
+        }
+        clearInterval(timer);step3((s.data()||{}).username||'');
+      }catch(e){pwReset=false;say(pvErr(e),1);ok.disabled=false}};
+    setTimeout(()=>inp.focus(),50);
+  }
+  function step3(uname){
+    body.textContent='';say('ยืนยันเบอร์สำเร็จ ตั้งรหัสผ่านใหม่ได้เลย');
+    if(uname)body.appendChild(el('p','pvt','ชื่อผู้ใช้ของคุณ: '+uname));
+    const mk=ph=>{const i=document.createElement('input');i.type='password';i.className='pvin';i.placeholder=ph;i.autocomplete='new-password';i.setAttribute('aria-label',ph);i.style.marginBottom='8px';body.appendChild(i);return i};
+    const p1=mk('รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)'),p2=mk('ยืนยันรหัสผ่านใหม่');
+    const ok=el('button','pvgo','บันทึกรหัสผ่านใหม่');ok.type='button';body.appendChild(ok);
+    ok.onclick=async()=>{
+      if(p1.value.length<6){say('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร',1);return}
+      if(p1.value!==p2.value){say('รหัสผ่านสองช่องไม่ตรงกัน',1);return}
+      ok.disabled=true;say('กำลังบันทึก...');
+      try{
+        await updatePassword(usr,p1.value);
+        pwReset=false;await signOut(auth);close();
+        const m=$('msg');if(m){m.className='msg';m.textContent='เปลี่ยนรหัสผ่านสำเร็จ เข้าสู่ระบบด้วยรหัสใหม่ได้เลย'}
+      }catch(e){say(pvErr(e),1);ok.disabled=false}
+    };
+    setTimeout(()=>p1.focus(),50);
+  }
+  document.body.appendChild(ov);step1();
+}
+$('forgot').onclick=openPwReset;
 // ===== เมนูโปรไฟล์ / หน้าโปรไฟล์ / ประวัติสินค้า / ตั้งค่า =====
 let uDoc={},pview='profile',refBusy=false;
 const THEME_KEY='gs_theme';
@@ -1085,6 +1165,7 @@ $('pclose').onclick=closeProf;
 onAuthStateChanged(auth,u=>{
   if(unBal){unBal();unBal=null}
   stopTab();
+  if(u&&pwReset)return;
   if(u){who=(u.email&&u.email.endsWith(DOMAIN))?u.email.replace(DOMAIN,''):(u.displayName||(u.email||'').split('@')[0]||'user');showApp();
     const u1=onSnapshot(doc(db,'users',u.uid),s=>{uDoc=s.exists()?s.data():{};curBal=uDoc.balance||0;$('balnum').textContent=fmt(curBal);const pr=$('pf_ref');if(pr&&uDoc.refNo)pr.textContent='#'+uDoc.refNo},()=>{});
     const u2=onSnapshot(doc(db,'config','shop'),s=>{const d=s.exists()?(s.data()||{}):{};autoMode=d.autoTopup===true;CFG=d;applyDyn();const a=$('ac');if(curPack&&a&&a.querySelector('.packs')&&(a.querySelector('h2.gh')||{}).textContent===curPack.name)showPacks(curPack)},()=>{autoMode=false});
