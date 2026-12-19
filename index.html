@@ -693,6 +693,7 @@ function showAccounts(g){
 }
 
 import('./idimgs.js').then(m=>{Object.assign(FRUIT_IMGS,m.IDIMGS||{});if(curPack&&curPack.id==='dungeon'&&$('ac')&&$('ac').querySelector('.packs'))showPacks(curPack)}).catch(()=>{});
+const soldOf=p=>Number.isFinite(fruitStock['sold_'+p.id])?fruitStock['sold_'+p.id]:0;
 const stockOf=p=>/^acc-/.test(p.id)?(poolLeft[p.id]||0):(Number.isFinite(fruitStock[p.id])?fruitStock[p.id]:(p.stock||0));
 function showPacks(g){
   curPack=g;
@@ -728,9 +729,9 @@ function showPacks(g){
         b.style.cssText='padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.2';
         const im=document.createElement('img');im.src=FRUIT_IMGS[p.img]||p.img;im.alt='';im.style.cssText='width:100%;height:auto;display:block;border-radius:10px';b.appendChild(im);
         if(out){b.disabled=true;b.style.filter='grayscale(1)';b.style.opacity='.5';b.style.cursor='not-allowed';
-          b.appendChild(el('span','pn',p.name));b.appendChild(el('span','pp','Order: 0'))}
+          b.appendChild(el('span','pn',p.name));if(p.price)b.appendChild(el('span','pp',fmt(p.price)+' กีบ'));b.appendChild(el('span','pp','เหลือ 0 ชิ้น'));b.appendChild(el('span','pp','ขายแล้ว '+fmt(soldOf(p))+' ชิ้น'))}
         else{
-          b.appendChild(el('span','pn',p.name));b.appendChild(el('span','pp',fmt(p.price)+' กีบ'));b.appendChild(el('span','pp','Order: '+fmt(stockOf(p))));
+          b.appendChild(el('span','pn',p.name));b.appendChild(el('span','pp',fmt(p.price)+' กีบ'));b.appendChild(el('span','pp','เหลือ '+fmt(stockOf(p))+' ชิ้น'));b.appendChild(el('span','pp','ขายแล้ว '+fmt(soldOf(p))+' ชิ้น'));
           if(p.tag)b.appendChild(el('span','pp',p.tag));
           b.onclick=()=>{
             btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
@@ -796,6 +797,7 @@ function showPacks(g){
           if(par)tx.update(sref,{[par.id]:cur-1});
           tx.set(oref,odata);
         });
+        if(par){try{await updateDoc(sref,{['sold_'+par.id]:increment(1)})}catch(e){}}
         msg.className='msg';msg.textContent='ส่งออเดอร์แล้ว ดูสถานะที่เมนู "รายการสั่งซื้อล่าสุด"';
         bumpPop(g);if(STK)showOrderToast(sel);
       }
@@ -1080,8 +1082,9 @@ $('rgo').onclick=async()=>{
     },()=>{});
     onSnapshot(doc(db,'system','prices'),s=>{
       const ov=s.exists()?(s.data()||{}):{};
-      const fix=p=>{if(p._p0===undefined)p._p0=p.price;p.price=(!(p.thb>0)&&Number.isFinite(ov[p.id]))?ov[p.id]:p._p0};
+      let GK='';const fix=p=>{if(p._p0===undefined)p._p0=p.price;p.price=(GK==='dungeon'&&!(p.thb>0)&&Number.isFinite(ov[p.id]))?ov[p.id]:p._p0};
       for(const k in PACKS)PACKS[k].groups.forEach(gr=>gr.items.forEach(p=>{
+        GK=k;
         if(p.variants){p.variants.forEach(fix);const ps=p.variants.map(v=>v.price).filter(x=>x>0);p.price=ps.length?Math.min.apply(null,ps):0}
         else fix(p);
       }));
