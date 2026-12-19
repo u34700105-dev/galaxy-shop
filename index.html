@@ -330,10 +330,10 @@ html.dark body{background:#000}
   </header>
   <div id="pmask" class="pmask" hidden></div>
   <div id="pmenu" class="pmenu" hidden role="menu">
-    <button type="button" class="pmi" id="pm_phone" role="menuitem"><span class="pmic">📞</span><span><b>เบอร์โทร</b><small id="pm_phone_t">แตะเพื่อคัดลอก</small></span></button>
-    <button type="button" class="pmi" id="pm_prof" role="menuitem"><span class="pmic">👤</span><span><b>โปรไฟล์</b></span></button>
-    <button type="button" class="pmi" id="pm_set" role="menuitem"><span class="pmic">⚙️</span><span><b>ตั้งค่า</b></span></button>
-    <button type="button" class="pmi" id="pm_out" role="menuitem"><span class="pmic">🚪</span><span><b>ออกจากระบบ</b></span></button>
+    <button type="button" class="pmi" id="pm_phone" role="menuitem"><span><b>เบอร์โทร</b><small id="pm_phone_t">แตะเพื่อคัดลอก</small></span></button>
+    <button type="button" class="pmi" id="pm_prof" role="menuitem"><span><b>โปรไฟล์</b></span></button>
+    <button type="button" class="pmi" id="pm_set" role="menuitem"><span><b>ตั้งค่า</b></span></button>
+    <button type="button" class="pmi" id="pm_out" role="menuitem"><span><b>ออกจากระบบ</b></span></button>
   </div>
   <section class="ac" id="ac" aria-live="polite"></section>
   <div id="prof" hidden>
@@ -917,7 +917,7 @@ function renderProfile(b){
   sv.onclick=async()=>{const v=inp.value.replace(/\D/g,'');
     if(v.length<8||v.length>15){pm.className='pmsg err';pm.textContent='เบอร์โทรต้องเป็นตัวเลข 8-15 หลัก';return}
     if(v===uDoc.phone){pm.className='pmsg';pm.textContent='เบอร์นี้ผูกไว้แล้ว';return}
-    sv.disabled=true;try{await updateDoc(doc(db,'users',uid),{phone:v});pm.className='pmsg';pm.textContent='ผูกเบอร์สำเร็จ ✓';sv.textContent='บันทึก'}catch(e){pm.className='pmsg err';pm.textContent=errText(e)}sv.disabled=false};
+    sv.disabled=true;try{await updateDoc(doc(db,'users',uid),{phone:v});pm.className='pmsg';pm.textContent='ผูกเบอร์สำเร็จ';sv.textContent='บันทึก'}catch(e){pm.className='pmsg err';pm.textContent=errText(e)}sv.disabled=false};
   line.appendChild(inp);line.appendChild(sv);ph.appendChild(line);ph.appendChild(pm);b.appendChild(ph);
   const [r3,vCr]=prow('เครดิต','กำลังโหลด...');b.appendChild(r3);
   const [r4,vSt]=prow('สถานะ',tierTxt(0));b.appendChild(r4);
@@ -950,7 +950,7 @@ function renderSettings(b){
 $('avbtn').onclick=()=>{const o=$('pmenu').hidden;$('pmenu').hidden=!o;$('pmask').hidden=!o};
 $('pmask').onclick=closeMenu;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-$('pm_phone').onclick=async()=>{const s=$('pm_phone_t');const ok=await copyText(SHOP_PHONE);s.textContent=ok?'คัดลอกแล้ว ✓ '+SHOP_PHONE:'คัดลอกไม่สำเร็จ';setTimeout(()=>{s.textContent='แตะเพื่อคัดลอก'},1800)};
+$('pm_phone').onclick=async()=>{const s=$('pm_phone_t');const ok=await copyText(SHOP_PHONE);s.textContent=ok?'คัดลอกแล้ว '+SHOP_PHONE:'คัดลอกไม่สำเร็จ';setTimeout(()=>{s.textContent='แตะเพื่อคัดลอก'},1800)};
 $('pm_prof').onclick=()=>openProf('profile');
 $('pm_set').onclick=()=>openProf('settings');
 $('pm_out').onclick=()=>{closeMenu();closeProf();signOut(auth)};
