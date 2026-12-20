@@ -59,7 +59,6 @@ export const PACKS = {
         { id: "mlb-706", name: "706 {gem} (625 Diamonds +81 Bonus)", price: 244500, auto: true, thb: 347.23 },
         { id: "mlb-792", name: "792 {gem} (703 Diamonds +89 Bonus)", price: 275500, auto: true, thb: 391.6 },
         { id: "mlb-1049", name: "1049 {gem} (937 Diamonds +112 Bonus)", price: 365500, auto: true, thb: 520.29 },
-        { id: "mlb-1135", name: "1135 {gem} (1015 Diamonds +120 Bonus)", price: 380000 },
         { id: "mlb-2195", name: "2195 {gem} (1860 Diamonds +335 Bonus)", price: 734500, auto: true, thb: 1049.84 },
         { id: "mlb-3688", name: "3688 {gem} (3099 Diamonds +589 Bonus)", price: 1223000, auto: true, thb: 1751.22 },
         { id: "mlb-5532", name: "5532 {gem} (4649 Diamonds +883 Bonus)", price: 1844000, auto: true, thb: 2641.77 },
@@ -74,8 +73,6 @@ export const PACKS = {
       { title: "แพ็กพิเศษ / รายสัปดาห์", items: [
         { id: "mlb-elite", name: "Weekly Elite Bundle", price: 22500, auto: true, thb: 28.13 },
         { id: "mlb-wp1", name: "Diamond Weekly Pass", price: 41000, auto: true, thb: 55.07 },
-        { id: "mlb-wp2", name: "Diamond Weekly Pass x2", price: 75000 },
-        { id: "mlb-wp3", name: "Diamond Weekly Pass x3", price: 112000 },
         { id: "mlb-epic", name: "Monthly Epic Bundle", price: 101500, auto: true, thb: 141.44 },
         { id: "mlb-miya", name: "Twilight Miya Pass", price: 205000, auto: true, thb: 290.55 }
       ]}
