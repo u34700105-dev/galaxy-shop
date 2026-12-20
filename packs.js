@@ -316,12 +316,12 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "Star Gems", items: [
-        { id: "hk-60", name: "60 Star Gems", price: 26000, thb: 33.39 },
-        { id: "hk-300", name: "300 Star Gems", price: 119000, thb: 167.11 },
-        { id: "hk-980", name: "980 Star Gems", price: 352000, thb: 501.42 },
-        { id: "hk-1980", name: "1,980 Star Gems", price: 701500, thb: 1002.85 },
-        { id: "hk-3280", name: "3,280 Star Gems", price: 1167500, thb: 1671.43 },
-        { id: "hk-6480", name: "6,480 Star Gems", price: 2266000, thb: 3247.39 }
+        { id: "hk-60", name: "60 Star Gems", price: 26000, auto: true, thb: 33.39 },
+        { id: "hk-300", name: "300 Star Gems", price: 119000, auto: true, thb: 167.11 },
+        { id: "hk-980", name: "980 Star Gems", price: 352000, auto: true, thb: 501.42 },
+        { id: "hk-1980", name: "1,980 Star Gems", price: 701500, auto: true, thb: 1002.85 },
+        { id: "hk-3280", name: "3,280 Star Gems", price: 1167500, auto: true, thb: 1671.43 },
+        { id: "hk-6480", name: "6,480 Star Gems", price: 2266000, auto: true, thb: 3247.39 }
       ]}
     ]
   },
@@ -330,17 +330,17 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "Gems", items: [
-        { id: "dn-626", name: "626 Gems", price: 22000, thb: 27.78 },
-        { id: "dn-3130", name: "3,130 Gems", price: 108000, thb: 150.81 },
-        { id: "dn-6366", name: "6,366 Gems", price: 213000, thb: 301.62 },
-        { id: "dn-12800", name: "12,800 Gems", price: 417500, thb: 595.29 },
-        { id: "dn-19500", name: "19,500 Gems", price: 650000, thb: 928.66 },
-        { id: "dn-32900", name: "32,900 Gems", price: 1081500, thb: 1547.76 },
-        { id: "dn-66000", name: "66,000 Gems", price: 2160000, thb: 3095.53 },
-        { id: "dn-132000", name: "132,000 Gems", price: 4262000, thb: 6111.68 },
-        { id: "dn-198000", name: "198,000 Gems", price: 6308500, thb: 9048.47 },
-        { id: "dn-264000", name: "264,000 Gems", price: 8355500, thb: 11985.25 },
-        { id: "dn-330000", name: "330,000 Gems", price: 10236000, thb: 14683.91 }
+        { id: "dn-626", name: "626 Gems", price: 22000, auto: true, thb: 27.78 },
+        { id: "dn-3130", name: "3,130 Gems", price: 108000, auto: true, thb: 150.81 },
+        { id: "dn-6366", name: "6,366 Gems", price: 213000, auto: true, thb: 301.62 },
+        { id: "dn-12800", name: "12,800 Gems", price: 417500, auto: true, thb: 595.29 },
+        { id: "dn-19500", name: "19,500 Gems", price: 650000, auto: true, thb: 928.66 },
+        { id: "dn-32900", name: "32,900 Gems", price: 1081500, auto: true, thb: 1547.76 },
+        { id: "dn-66000", name: "66,000 Gems", price: 2160000, auto: true, thb: 3095.53 },
+        { id: "dn-132000", name: "132,000 Gems", price: 4262000, auto: true, thb: 6111.68 },
+        { id: "dn-198000", name: "198,000 Gems", price: 6308500, auto: true, thb: 9048.47 },
+        { id: "dn-264000", name: "264,000 Gems", price: 8355500, auto: true, thb: 11985.25 },
+        { id: "dn-330000", name: "330,000 Gems", price: 10236000, auto: true, thb: 14683.91 }
       ]}
     ]
   },
@@ -349,22 +349,22 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "FC Points", items: [
-        { id: "fc-p40", name: "40 FC Points", price: 13000, thb: 14.66 },
-        { id: "fc-p100", name: "100 FC Points", price: 26500, thb: 34.24 },
-        { id: "fc-p520", name: "520 FC Points", price: 125000, thb: 175.2 },
-        { id: "fc-p1070", name: "1,070 FC Points", price: 241000, thb: 341.62 },
-        { id: "fc-p2200", name: "2,200 FC Points", price: 500000, thb: 713.61 },
-        { id: "fc-p5750", name: "5,750 FC Points", price: 1230500, thb: 1762.07 },
-        { id: "fc-p12000", name: "12,000 FC Points", price: 2527000, thb: 3622.03 }
+        { id: "fc-p40", name: "40 FC Points", price: 13000, auto: true, thb: 14.66 },
+        { id: "fc-p100", name: "100 FC Points", price: 26500, auto: true, thb: 34.24 },
+        { id: "fc-p520", name: "520 FC Points", price: 125000, auto: true, thb: 175.2 },
+        { id: "fc-p1070", name: "1,070 FC Points", price: 241000, auto: true, thb: 341.62 },
+        { id: "fc-p2200", name: "2,200 FC Points", price: 500000, auto: true, thb: 713.61 },
+        { id: "fc-p5750", name: "5,750 FC Points", price: 1230500, auto: true, thb: 1762.07 },
+        { id: "fc-p12000", name: "12,000 FC Points", price: 2527000, auto: true, thb: 3622.03 }
       ]},
       { title: "FC Silver", items: [
-        { id: "fc-s39", name: "39 FC Silver", price: 13000, thb: 14.66 },
-        { id: "fc-s99", name: "99 FC Silver", price: 26500, thb: 34.24 },
-        { id: "fc-s499", name: "499 FC Silver", price: 125000, thb: 175.2 },
-        { id: "fc-s999", name: "999 FC Silver", price: 241000, thb: 341.62 },
-        { id: "fc-s1999", name: "1,999 FC Silver", price: 500000, thb: 713.61 },
-        { id: "fc-s4999", name: "4,999 FC Silver", price: 1230500, thb: 1762.07 },
-        { id: "fc-s9999", name: "9,999 FC Silver", price: 2527000, thb: 3622.03 }
+        { id: "fc-s39", name: "39 FC Silver", price: 13000, auto: true, thb: 14.66 },
+        { id: "fc-s99", name: "99 FC Silver", price: 26500, auto: true, thb: 34.24 },
+        { id: "fc-s499", name: "499 FC Silver", price: 125000, auto: true, thb: 175.2 },
+        { id: "fc-s999", name: "999 FC Silver", price: 241000, auto: true, thb: 341.62 },
+        { id: "fc-s1999", name: "1,999 FC Silver", price: 500000, auto: true, thb: 713.61 },
+        { id: "fc-s4999", name: "4,999 FC Silver", price: 1230500, auto: true, thb: 1762.07 },
+        { id: "fc-s9999", name: "9,999 FC Silver", price: 2527000, auto: true, thb: 3622.03 }
       ]}
     ]
   },
@@ -373,15 +373,15 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "Tokens", items: [
-        { id: "xh-50", name: "50 Tokens (+โบนัส 2 = 52)", price: 115500, thb: 161.5 },
-        { id: "xh-100", name: "100 Tokens (+โบนัส 4 = 104)", price: 228000, thb: 323.05 },
-        { id: "xh-150", name: "150 Tokens (+โบนัส 6 = 156)", price: 340500, thb: 484.54 },
-        { id: "xh-200", name: "200 Tokens (+โบนัส 8 = 208)", price: 453000, thb: 646.09 },
-        { id: "xh-250", name: "250 Tokens (+โบนัส 10 = 260)", price: 565500, thb: 807.59 },
-        { id: "xh-500", name: "500 Tokens (+โบนัส 20 = 520)", price: 1128500, thb: 1615.23 },
-        { id: "xh-1000", name: "1,000 Tokens (+โบนัส 40 = 1,040)", price: 2254000, thb: 3230.46 },
-        { id: "xh-2000", name: "2,000 Tokens (+โบนัส 80 = 2,080)", price: 4505500, thb: 6460.92 },
-        { id: "xh-4000", name: "4,000 Tokens (+โบนัส 160 = 4,160)", price: 9008000, thb: 12921.84 }
+        { id: "xh-50", name: "50 Tokens (+โบนัส 2 = 52)", price: 115500, auto: true, thb: 161.5 },
+        { id: "xh-100", name: "100 Tokens (+โบนัส 4 = 104)", price: 228000, auto: true, thb: 323.05 },
+        { id: "xh-150", name: "150 Tokens (+โบนัส 6 = 156)", price: 340500, auto: true, thb: 484.54 },
+        { id: "xh-200", name: "200 Tokens (+โบนัส 8 = 208)", price: 453000, auto: true, thb: 646.09 },
+        { id: "xh-250", name: "250 Tokens (+โบนัส 10 = 260)", price: 565500, auto: true, thb: 807.59 },
+        { id: "xh-500", name: "500 Tokens (+โบนัส 20 = 520)", price: 1128500, auto: true, thb: 1615.23 },
+        { id: "xh-1000", name: "1,000 Tokens (+โบนัส 40 = 1,040)", price: 2254000, auto: true, thb: 3230.46 },
+        { id: "xh-2000", name: "2,000 Tokens (+โบนัส 80 = 2,080)", price: 4505500, auto: true, thb: 6460.92 },
+        { id: "xh-4000", name: "4,000 Tokens (+โบนัส 160 = 4,160)", price: 9008000, auto: true, thb: 12921.84 }
       ]}
     ]
   },
@@ -390,14 +390,14 @@ export const PACKS = {
     warn: "{warn} เกมนี้ตรวจสอบชื่อในเกมไม่ได้ หากกรอก UID ผิด เครดิตจะเข้าบัญชีอื่นและอาจขอคืนเงินไม่ได้ กรุณาตรวจสอบให้แน่ใจก่อนชำระ",
     groups: [
       { title: "เพชรศักดิ์สิทธิ์", items: [
-        { id: "mu-350", name: "350 เพชรศักดิ์สิทธิ์", price: 109000, thb: 152.45 },
-        { id: "mu-1050", name: "1,050 เพชรศักดิ์สิทธิ์", price: 328500, thb: 467.66 },
-        { id: "mu-2100", name: "2,100 เพชรศักดิ์สิทธิ์", price: 656000, thb: 937.12 },
-        { id: "mu-3500", name: "3,500 เพชรศักดิ์สิทธิ์", price: 1071500, thb: 1533.48 },
-        { id: "mu-7000", name: "7,000 เพชรศักดิ์สิทธิ์", price: 2199500, thb: 3152.15 },
-        { id: "mu-10500", name: "10,500 เพชรศักดิ์สิทธิ์", price: 3268000, thb: 4685.62 },
-        { id: "mu-14000", name: "14,000 เพชรศักดิ์สิทธิ์", price: 4277500, thb: 6133.91 },
-        { id: "mu-21000", name: "21,000 เพชรศักดิ์สิทธิ์", price: 6474000, thb: 9286.05 }
+        { id: "mu-350", name: "350 เพชรศักดิ์สิทธิ์", price: 109000, auto: true, thb: 152.45 },
+        { id: "mu-1050", name: "1,050 เพชรศักดิ์สิทธิ์", price: 328500, auto: true, thb: 467.66 },
+        { id: "mu-2100", name: "2,100 เพชรศักดิ์สิทธิ์", price: 656000, auto: true, thb: 937.12 },
+        { id: "mu-3500", name: "3,500 เพชรศักดิ์สิทธิ์", price: 1071500, auto: true, thb: 1533.48 },
+        { id: "mu-7000", name: "7,000 เพชรศักดิ์สิทธิ์", price: 2199500, auto: true, thb: 3152.15 },
+        { id: "mu-10500", name: "10,500 เพชรศักดิ์สิทธิ์", price: 3268000, auto: true, thb: 4685.62 },
+        { id: "mu-14000", name: "14,000 เพชรศักดิ์สิทธิ์", price: 4277500, auto: true, thb: 6133.91 },
+        { id: "mu-21000", name: "21,000 เพชรศักดิ์สิทธิ์", price: 6474000, auto: true, thb: 9286.05 }
       ]}
     ]
   },
