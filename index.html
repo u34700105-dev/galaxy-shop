@@ -308,6 +308,12 @@ html.dark body{background:#000}
 .pvlnk:disabled{color:#9a94b8}
 .pvm{min-height:20px;margin:8px 0 0;font-size:14px;color:#168a4a}
 .pvm.err{color:#d6264f}
+
+.stats{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 8px}
+.stat{text-align:center;padding:18px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.stat .ico{width:30px;height:30px;margin:0 0 6px}
+.stat b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.stat .lb{display:block;margin-top:4px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -477,11 +483,34 @@ function gameGrid(){
   }else root.appendChild(mk(GAMES.filter(inMenu)));
   return root;
 }
+function bumpStat(g){
+  const f={};
+  if(g&&(g.sub||isGoods(g)||g.id==='fruits'))f.sold=increment(1);
+  if(g&&(g.id==='freefire'||g.id==='mlbb'))f.ffmlbb=increment(1);
+  if(!Object.keys(f).length)return;
+  try{setDoc(doc(db,'system','stats'),f,{merge:true}).catch(()=>{})}catch(e){}
+}
+let STATS={},STATS_OK=false;
+function statsBox(){
+  const w=el('div','stats');w.id='statbox';w.hidden=!STATS_OK;
+  [['members','users','จำนวนสมาชิก','#00b8e6'],['sold','cart','สินค้าที่ขายไปแล้ว','#e0314b'],['ffmlbb','game','เติมเกม Free Fire / MLBB ไปแล้ว','#f5a400']].forEach(function(r){
+    const c=el('div','stat');c.style.color=r[3];c.appendChild(ic(r[1]));
+    const n=el('b','',fmt(STATS[r[0]]||0));n.id='st_'+r[0];c.appendChild(n);
+    c.appendChild(el('span','lb',r[2]));w.appendChild(c);
+  });
+  return w;
+}
+function paintStats(){
+  const w=$('statbox');if(!w)return;
+  ['members','sold','ffmlbb'].forEach(function(k){const e=$('st_'+k);if(e)e.textContent=fmt(STATS[k]||0)});
+  w.hidden=false;
+}
 function bumpPop(g){
+  bumpStat(g);
   const k=g&&(g.sub?'ids':g.id);if(!k)return;
   try{setDoc(doc(db,'system','popular'),{[k]:increment(1)},{merge:true}).catch(()=>{})}catch(e){}
 }
-const ICONS={gem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11L22 9l-10 12L2 9z" fill="#47b9ff" stroke="#1769c9" stroke-width="1.2"/><path d="M2 9h20M9.5 3L8 9l4 12M14.5 3L16 9l-4 12" stroke="#e9f7ff" stroke-width="1"/></svg>',fire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#ff7a1a" stroke="#d9480f" stroke-width="1"/><path d="M12 21a2.5 2.5 0 0 1-2.5-2.5c0-1.5 1.5-2.5 2.5-4 1 1.5 2.5 2.5 2.5 4A2.5 2.5 0 0 1 12 21z" fill="#ffd23f" stroke="none"/></svg>',warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#ffb020" stroke="#c77700" stroke-width="1.2"/><path d="M12 9.5v5" stroke="#5a3200" stroke-width="2"/><circle cx="12" cy="17.6" r="1.1" fill="#5a3200" stroke="none"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-width="3"/></svg>',close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke-width="2.6"/></svg>',trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" stroke-width="1.9"/></svg>',plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2.4"/></svg>',back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke-width="2.4"/></svg>',game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor"/></svg>',slip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>',fruit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-2-7-1-7 5 0 5 3 9 5 9 1 0 1-.6 2-.6s1 .6 2 .6c2 0 5-4 5-9 0-6-5-7-7-5z" fill="#e5383b" stroke="#a4161a" stroke-width="1.2"/><path d="M12 7c0-2 1-4 3-5" stroke="#3a7d2c" stroke-width="2"/></svg>',idcard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M14 10h4M14 14h4"/></svg>',coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.5 2.5-1.5"/></svg>',refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>'};
+const ICONS={users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c3 0 5 2 5 5"/></svg>',cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h3l2.5 11h9.5l2-8H7"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',gem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11L22 9l-10 12L2 9z" fill="#47b9ff" stroke="#1769c9" stroke-width="1.2"/><path d="M2 9h20M9.5 3L8 9l4 12M14.5 3L16 9l-4 12" stroke="#e9f7ff" stroke-width="1"/></svg>',fire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#ff7a1a" stroke="#d9480f" stroke-width="1"/><path d="M12 21a2.5 2.5 0 0 1-2.5-2.5c0-1.5 1.5-2.5 2.5-4 1 1.5 2.5 2.5 2.5 4A2.5 2.5 0 0 1 12 21z" fill="#ffd23f" stroke="none"/></svg>',warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#ffb020" stroke="#c77700" stroke-width="1.2"/><path d="M12 9.5v5" stroke="#5a3200" stroke-width="2"/><circle cx="12" cy="17.6" r="1.1" fill="#5a3200" stroke="none"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-width="3"/></svg>',close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke-width="2.6"/></svg>',trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" stroke-width="1.9"/></svg>',plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2.4"/></svg>',back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke-width="2.4"/></svg>',game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor"/></svg>',slip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>',fruit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-2-7-1-7 5 0 5 3 9 5 9 1 0 1-.6 2-.6s1 .6 2 .6c2 0 5-4 5-9 0-6-5-7-7-5z" fill="#e5383b" stroke="#a4161a" stroke-width="1.2"/><path d="M12 7c0-2 1-4 3-5" stroke="#3a7d2c" stroke-width="2"/></svg>',idcard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M14 10h4M14 14h4"/></svg>',coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.5 2.5-1.5"/></svg>',refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg>'};
 function ic(n){const s=document.createElement('span');s.className='ico';s.innerHTML=ICONS[n];return s}
 function setTxt(e,x){x=String(x);if(x.indexOf('{')<0){e.textContent=x;return}e.textContent='';x.split(/(\{[a-z]+\})/).forEach(function(s){const m=/^\{([a-z]+)\}$/.exec(s);if(m&&ICONS[m[1]])e.appendChild(ic(m[1]));else if(s)e.appendChild(document.createTextNode(s))})}
 const plain=s=>String(s).replace(/\s*\{gem\}/g,' เพชร').replace(/\s*\{[a-z]+\}/g,'');
@@ -928,6 +957,7 @@ function tab(t){
     menuTab=t;homeFilter=t==='games'?(g=>!isGoods(g)):t==='goods'?isGoods:null;
     if(t!=='home')ac.appendChild(el('h2','gh',t==='games'?'เติมเกม':'สินค้าและอื่นๆ'));
     ac.appendChild(gameGrid());
+    if(t==='home')ac.appendChild(statsBox());
   }
   else if(t==='topup')renderTopup(ac);
   else renderOrders(ac);
@@ -1063,6 +1093,7 @@ $('rgo').onclick=async()=>{
   try{
     const cred=await createUserWithEmailAndPassword(auth,u+DOMAIN,a);
     await setDoc(doc(db,'users',cred.user.uid),{username:u,email:mail,balance:0,createdAt:serverTimestamp()});
+    try{setDoc(doc(db,'system','stats'),{members:increment(1)},{merge:true}).catch(()=>{})}catch(e){}
   }catch(e){rm.className='msg err';rm.textContent=errText(e)}
   b.disabled=false;
 };
@@ -1093,6 +1124,7 @@ $('rgo').onclick=async()=>{
       const a=$('ac');
       if(curPack&&a&&a.querySelector('.packs')&&(a.querySelector('h2.gh')||{}).textContent===curPack.name)showPacks(curPack);
     },()=>{});
+    onSnapshot(doc(db,'system','stats'),s=>{STATS=s.exists()?(s.data()||{}):{};STATS_OK=true;paintStats()},()=>{});
     onSnapshot(doc(db,'system','popular'),s=>{
       POP=s.exists()?(s.data()||{}):{};
       const a=$('ac'),o=a&&a.querySelector('#homegrid');
