@@ -469,7 +469,7 @@ function gameCard(g){
   return b;
 }
 function popGames(){
-  return GAMES.filter(inMenu).map((g,i)=>({g:g,i:i,n:Number(POP[g.id])||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||a.i-b.i).slice(0,3).map(x=>x.g);
+  return GAMES.filter(inMenu).map((g,i)=>({g:g,i:i,n:Number(POP[g.id])||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||a.i-b.i).slice(0,6).map(x=>x.g);
 }
 function gameGrid(){
   const root=document.createElement('div');root.id='homegrid';
