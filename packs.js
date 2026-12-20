@@ -565,9 +565,24 @@ export const PACKS = {
     groups: [{ title: "สินค้า", items: [] }]
   },
   animepixel: {
-    intro: "เกม Roblox: Anime Pixel Legends",
-    empty: "เร็วๆ นี้ กำลังเตรียมสินค้า",
-    groups: [{ title: "สินค้า", items: [] }]
+    intro: "ไอดีเกม Roblox: Anime Pixel Legends เลือกไอดีที่ต้องการ แล้วกดซื้อสินค้า ระบบจะส่งชื่อผู้ใช้และรหัสผ่านให้ทันที ดูย้อนหลังได้ในหน้าประวัติ",
+    empty: "ตอนนี้ยังไม่มีรายการ กลับมาดูใหม่เร็วๆ นี้",
+    groups: [
+      { title: "ไอดี Anime Pixel Legends", items: [
+        { id: "acc-apl-01", name: "ไก่ VIP", img: "p01", det: ["VIP", "LV.25+", "สุ่มของในเกมเพิ่ม"], price: 60000, stock: 0, cr: 69 },
+        { id: "acc-apl-02", name: "ไก่ Soul King", img: "p02", det: ["Soul King", "LV.25+", "สุ่มของในเกมเพิ่ม"], price: 113000, stock: 0, cr: 139 },
+        { id: "acc-apl-03", name: "ไก่ Crimson Lioness", img: "p03", det: ["Crimson Lioness", "LV.25+", "สุ่มของในเกมเพิ่ม"], price: 30000, stock: 0, cr: 29 },
+        { id: "acc-apl-04", name: "ไก่เพชร 3M+", img: "p04", det: ["เพชร 3M+", "LV.50+", "มีตัวพร้อมเล่น", "สุ่มของในเกมเพิ่ม"], price: 83000, stock: 0, cr: 99 },
+        { id: "acc-apl-05", name: "ไก่เพชร 6M+", img: "p04", det: ["เพชร 6M+", "LV.50+", "มีตัวพร้อมเล่น", "สุ่มของในเกมเพิ่ม"], price: 121000, stock: 0, cr: 149 },
+        { id: "acc-apl-06", name: "ไก่เพชร 4M-5.5M", img: "p04", det: ["เพชร 4M-5.5M", "LV.50+", "มีตัวพร้อมเล่น", "สุ่มของในเกมเพิ่ม"], price: 106000, stock: 0, cr: 129 },
+        { id: "acc-apl-07", name: "ไก่ Wish Dragon", img: "p05", det: ["Wish Dragon"], price: 273000, stock: 0, cr: 349 },
+        { id: "acc-apl-08", name: "ไก่ 2x Drops", img: "p06", det: ["2x Drops", "LV.25+", "สุ่มของในเกมเพิ่ม"], price: 75000, stock: 0, cr: 89 },
+        { id: "acc-apl-09", name: "ไก่ Skip Summon Animation", img: "p07", det: ["Skip Summon Animation", "LV.25+", "สุ่มของในเกมเพิ่ม"], price: 37000, stock: 0, cr: 39 },
+        { id: "acc-apl-10", name: "ไก่ 3x Speed", img: "p08", det: ["3x Speed", "LV.25+", "สุ่มของในเกมเพิ่ม"], price: 45000, stock: 0, cr: 49 },
+        { id: "acc-apl-11", name: "ไก่ค้อน (ขวานมังกรแดง)", img: "p09", det: ["ขวานมังกรแดง +5 A 77%", "LV.25+", "สุ่มของในเกมเพิ่ม"], price: 235000, stock: 0, cr: 299 },
+        { id: "acc-apl-12", name: "ไก่ Contract Queen", img: "p10", det: ["Contract Queen", "LV.25+", "สุ่มของในเกมเพิ่ม"], price: 113000, stock: 0, cr: 139 }
+      ]}
+    ]
   },
   dungeon: {
     intro: "เลือกไอดีที่ต้องการ แล้วกดซื้อสินค้า ระบบจะส่งชื่อผู้ใช้และรหัสผ่านให้ทันที ดูย้อนหลังได้ในหน้าประวัติ",

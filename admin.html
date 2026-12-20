@@ -251,12 +251,13 @@ function viewOrders(){
 /* จัดการ order ID: เพิ่มไอดี Blox Fruits (ชื่อ+รหัสผ่าน Roblox) เข้าสต๊อกของแต่ละรายการ ลูกค้าซื้อแล้วระบบส่งให้เองในหน้าประวัติ */
 function viewIdOrders(){
   const box=setView('จัดการ order ID');
-  const items=PACKS.dungeon.groups.flatMap(g=>g.items);
-  const nameOf=Object.fromEntries(items.map(p=>[p.id,p.name]));
+  const SETS=[['Blox Fruits',PACKS.dungeon.groups.flatMap(g=>g.items)],['Anime Pixel Legends',PACKS.animepixel.groups.flatMap(g=>g.items)]];
+  const items=SETS.flatMap(s=>s[1]);
+  const nameOf=Object.fromEntries(SETS.flatMap(s=>s[1].map(p=>[p.id,s[0]+': '+p.name])));
   const form=el('div','card');
   form.appendChild(el('b','','{plus} เพิ่มไอดีเข้าสต๊อก'));
   const sel=document.createElement('select');sel.setAttribute('aria-label','เลือกรายการ');sel.style.cssText='width:100%;height:44px;margin-top:8px;border-radius:10px;background:#1d1440;color:#fff;border:1px solid #4a3a8a;font:inherit;padding:0 8px';
-  items.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;sel.appendChild(o)});
+  SETS.forEach(s=>{const og=document.createElement('optgroup');og.label=s[0];s[1].forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;og.appendChild(o)});sel.appendChild(og)});
   const u=document.createElement('input');u.placeholder='ชื่อผู้ใช้ Roblox';u.autocomplete='off';u.style.cssText='width:100%;height:44px;margin-top:8px';
   const pw=document.createElement('input');pw.placeholder='รหัสผ่าน Roblox';pw.autocomplete='off';pw.style.cssText='width:100%;height:44px;margin-top:8px';
   const add=el('button','btn','เพิ่มไอดี');add.type='button';add.style.cssText='width:100%;margin-top:8px';
