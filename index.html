@@ -924,6 +924,7 @@ function topupBcel(ac){
   const qn=el('p','gs','ชื่อบัญชี: TIK SYVILAY MRS · สแกนด้วยแอปธนาคารที่รองรับ LAO QR เช่น BCEL One แล้วใส่จำนวนเงินที่ต้องการเติม');qn.style.marginTop='6px';qb.appendChild(qn);
   const qd=document.createElement('a');qd.href=STATIC_QR;qd.download='galaxy-shop-laoqr.png';qd.textContent='บันทึกรูป QR';qd.style.cssText='display:inline-block;margin-top:4px;text-decoration:underline';qb.appendChild(qd);
   slab.parentNode.insertBefore(qb,slab);
+  const ab=el('div');ab.style.cssText='margin:0 0 12px';const al=el('label','lb','จำนวนเงินที่โอน (กีบ)');al.setAttribute('for','t_a');const ai=document.createElement('input');ai.className='fi';ai.id='t_a';ai.inputMode='numeric';ai.placeholder='เช่น 50000 (ใส่ให้ตรงกับที่โอนจริง)';ai.maxLength=12;ab.appendChild(al);ab.appendChild(ai);slab.parentNode.insertBefore(ab,slab);
   let slip=null;
   $('t_f').onchange=async()=>{
     const f=$('t_f').files[0],h=$('t_h');h.textContent='';slip=null;$('t_p').hidden=true;
@@ -932,12 +933,14 @@ function topupBcel(ac){
   };
   $('t_go').onclick=async()=>{
     const m=$('t_m'),h=$('t_h');m.textContent='';m.className='msg';h.textContent='';
+    const claimed=parseInt(String($('t_a').value).replace(/[^0-9]/g,''),10);
+    if(!Number.isFinite(claimed)||claimed<1||claimed>1000000000){h.textContent='กรุณากรอกจำนวนเงินที่โอน (กีบ) เป็นตัวเลข';return}
     if(!slip){h.textContent='กรุณาเลือกรูปสลิปก่อน';return}
     const b=$('t_go');b.disabled=true;
     try{
-      const base={uid:auth.currentUser.uid,username:who,slip:slip,status:'pending',createdAt:serverTimestamp()};
+      const base={uid:auth.currentUser.uid,username:who,slip:slip,status:'pending',createdAt:serverTimestamp(),claimedAmount:claimed};
       await addDoc(collection(db,'topups'),base);
-      m.textContent='ส่งสลิปแล้ว รอทางร้านตรวจสอบ ยอดจะเข้าให้';slip=null;$('t_f').value='';$('t_p').hidden=true;
+      m.textContent='ส่งสลิปแล้ว รอทางร้านตรวจสอบ ยอดจะเข้าให้';slip=null;$('t_f').value='';$('t_a').value='';$('t_p').hidden=true;
     }catch(e){m.className='msg err';m.textContent=errText(e)}
     b.disabled=false;
   };

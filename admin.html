@@ -71,6 +71,12 @@ body.homebg{background:#0a0420}
 .chips button:focus-visible{outline:2px solid #c78bff}
 .ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .12em;line-height:0}.ico svg{display:block;width:100%;height:100%}
 .ot-ic .ico{width:40px;height:40px;margin:0}.pclose .ico{width:20px;height:20px;margin:0}
+
+.bdg{display:inline-block;margin:6px 0 4px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.bdg.green{background:#d9f7e4;color:#117a3d}
+.bdg.yellow{background:#fff3c4;color:#8a5a00}
+.bdg.orange{background:#ffe0cc;color:#a24100}
+.bdg.gray{background:#e6e6ef;color:#4a4a63}
 </style>
 </head>
 <body>
@@ -454,29 +460,62 @@ function viewPrices(games,title){
   },e=>toast('โหลดราคาไม่สำเร็จ: '+(e.code||'')));
 }
 
-/* 2) ตรวจสลิปและเติมเงิน */
+/* 2) ตรวจสลิปและเติมเงิน (จับคู่กับแจ้งเตือนเงินเข้าจาก BCEL One) */
 function viewSlips(){
   const box=setView('สลิปที่รอตรวจสอบ');
-  unsub=onSnapshot(query(collection(db,'topups'),where('status','==','pending')),snap=>{
-    const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>secs(a)-secs(b));
+  let slips=[],bank=[];
+  const BEFORE=1800,AFTER=21600;
+  const bsec=b=>(b.at&&b.at.seconds)||0;
+  const cands=t=>{const c=Number(t.claimedAmount)||0;if(!c)return [];const ts=secs(t);return bank.filter(b=>b.amount===c&&bsec(b)>=ts-BEFORE&&bsec(b)<=ts+AFTER).sort((x,y)=>bsec(x)-bsec(y))};
+  const badge=(t,cs)=>{
+    const c=Number(t.claimedAmount)||0;
+    if(!c)return ['bdg gray','ลูกค้าไม่ได้ระบุยอด ตรวจเอง'];
+    if(!cs.length)return ['bdg yellow','ยังไม่พบเงินเข้า ตรวจใน BCEL One ก่อนอนุมัติ'];
+    const same=slips.filter(s=>(Number(s.claimedAmount)||0)===c).length;
+    if(same<=cs.length)return ['bdg green','เงินเข้าแล้ว ตรงยอด '+fmt(c)+' กีบ'];
+    return ['bdg orange','มีสลิปยอด '+fmt(c)+' กีบ หลายใบ แต่เงินเข้า '+cs.length+' รายการ ตรวจเอง'];
+  };
+  const draw=()=>{
+    const y=window.scrollY;
     box.replaceChildren();
-    if(!rows.length){box.appendChild(el('p','mut','ยังไม่มีสลิปที่รอตรวจ'));return}
-    box.appendChild(el('p','mut cnt','รอตรวจ '+rows.length+' รายการ'));
-    rows.forEach(t=>{
+    const used=new Set();
+    slips.forEach(t=>cands(t).forEach(b=>used.add(b.id)));
+    const spare=bank.filter(b=>!used.has(b.id)).sort((x,z)=>bsec(z)-bsec(x));
+    if(spare.length){
+      const c=el('div','card');
+      c.appendChild(el('b','','เงินเข้าที่ยังไม่มีสลิปตรงกัน ('+spare.length+')'));
+      spare.slice(0,8).forEach(b=>{
+        const r=el('div','row');
+        r.appendChild(el('span','mut','+'+fmt(b.amount)+' กีบ · '+when(b.at)));
+        const hide=el('button','btn no','ซ่อน');
+        hide.onclick=async()=>{if(!confirm('ซ่อนรายการเงินเข้านี้? (ใช้เมื่อไม่ใช่เงินของลูกค้า)'))return;hide.disabled=true;try{await updateDoc(doc(db,'bankIn',b.id),{used:true,usedBy:'dismissed',usedAt:serverTimestamp()})}catch(e){toast(emsg(e));hide.disabled=false}};
+        r.appendChild(hide);c.appendChild(r);
+      });
+      box.appendChild(c);
+    }
+    if(!slips.length){box.appendChild(el('p','mut','ยังไม่มีสลิปที่รอตรวจ'));window.scrollTo(0,y);return}
+    box.appendChild(el('p','mut cnt','รอตรวจ '+slips.length+' รายการ'));
+    slips.forEach(t=>{
+      const cs=cands(t),bd=badge(t,cs),m=cs[0]||null;
       const c=el('div','card');
       c.appendChild(el('b','','ลูกค้า: '+t.username));
+      c.appendChild(el('div',bd[0],bd[1]));
+      if(t.claimedAmount)c.appendChild(el('div','mut','ลูกค้าแจ้งว่าโอน '+fmt(t.claimedAmount)+' กีบ'));
       c.appendChild(el('div','mut',when(t.createdAt)));
       const im=document.createElement('img');im.className='slip';im.alt='สลิปของ '+t.username;im.src=t.slip;
       im.onclick=()=>{$('lb').firstElementChild.src=t.slip;$('lb').hidden=false};
       c.appendChild(im);
       const amt=document.createElement('input');amt.inputMode='numeric';amt.placeholder='จำนวนเงินที่ลูกค้าโอน (กีบ)';amt.setAttribute('aria-label','จำนวนเงิน');
+      if(t.claimedAmount)amt.value=String(t.claimedAmount);
       c.appendChild(amt);
       const r=el('div','row');
       const ok=el('button','btn','ยืนยันและเพิ่มเงิน'),no=el('button','btn no','ไม่ผ่าน');
       ok.onclick=async()=>{
         const a=parseAmt(amt.value);
         if(!a){toast('กรอกจำนวนเงินเป็นตัวเลขที่มากกว่า 0');return}
-        if(!confirm('เพิ่มเงิน '+fmt(a)+' กีบ ให้ '+t.username+' ?'))return;
+        const link=(m&&m.amount===a)?m:null;
+        const warn=link?'':'\n\nยังไม่พบเงินเข้าที่ตรงกับยอดนี้ ตรวจใน BCEL One แล้วหรือยัง?';
+        if(!confirm('เพิ่มเงิน '+fmt(a)+' กีบ ให้ '+t.username+' ?'+warn))return;
         ok.disabled=no.disabled=true;
         try{
           await runTransaction(db,async tx=>{
@@ -484,8 +523,11 @@ function viewSlips(){
             if(!ts.exists()||ts.data().status!=='pending')throw new Error('สลิปนี้ถูกจัดการไปแล้ว');
             const ur=doc(db,'users',t.uid),us=await tx.get(ur);
             if(!us.exists())throw new Error('ไม่พบบัญชีลูกค้า');
+            let br=null;
+            if(link){br=doc(db,'bankIn',link.id);const bs=await tx.get(br);if(!bs.exists()||bs.data().used)throw new Error('เงินเข้ารายการนี้ถูกใช้ไปแล้ว ลองโหลดหน้าใหม่')}
             tx.update(ur,{balance:(us.data().balance||0)+a});
             tx.update(tr,{status:'approved',amount:a,approvedAt:serverTimestamp()});
+            if(br)tx.update(br,{used:true,usedBy:t.id,usedAt:serverTimestamp()});
           });
         }catch(e){toast(emsg(e));ok.disabled=no.disabled=false}
       };
@@ -496,7 +538,11 @@ function viewSlips(){
       };
       r.appendChild(ok);r.appendChild(no);c.appendChild(r);box.appendChild(c);
     });
-  },e=>toast('โหลดสลิปไม่สำเร็จ: '+(e.code||'')));
+    window.scrollTo(0,y);
+  };
+  const u1=onSnapshot(query(collection(db,'topups'),where('status','==','pending')),snap=>{slips=snap.docs.map(d=>({id:d.id,...d.data()})).sort((x,z)=>secs(x)-secs(z));draw()},e=>toast('โหลดสลิปไม่สำเร็จ: '+(e.code||'')));
+  const u2=onSnapshot(query(collection(db,'bankIn'),where('used','==',false)),snap=>{bank=snap.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>toast('โหลดเงินเข้าไม่สำเร็จ: '+(e.code||'')));
+  unsub=()=>{u1();u2()};
 }
 
 </script>
