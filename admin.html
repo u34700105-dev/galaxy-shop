@@ -461,6 +461,8 @@ function viewPrices(games,title){
 }
 
 /* 2) ตรวจสลิปและเติมเงิน (จับคู่กับแจ้งเตือนเงินเข้าจาก BCEL One) */
+let seenOnce=false;
+function beepNew(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();[0,0.25].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=0.2;o.connect(g);g.connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+0.15)})}catch(e){}try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}}
 function viewSlips(){
   const box=setView('สลิปที่รอตรวจสอบ');
   let slips=[],bank=[];
@@ -540,7 +542,7 @@ function viewSlips(){
     });
     window.scrollTo(0,y);
   };
-  const u1=onSnapshot(query(collection(db,'topups'),where('status','==','pending')),snap=>{slips=snap.docs.map(d=>({id:d.id,...d.data()})).sort((x,z)=>secs(x)-secs(z));draw()},e=>toast('โหลดสลิปไม่สำเร็จ: '+(e.code||'')));
+  const u1=onSnapshot(query(collection(db,'topups'),where('status','==','pending')),snap=>{const prev=slips.length;slips=snap.docs.map(d=>({id:d.id,...d.data()})).sort((x,z)=>secs(x)-secs(z));if(seenOnce&&slips.length>prev)beepNew();seenOnce=true;document.title=slips.length?'('+slips.length+') ตรวจสลิป - Galaxy Shop':'Galaxy Shop Admin';draw()},e=>toast('โหลดสลิปไม่สำเร็จ: '+(e.code||'')));
   const u2=onSnapshot(query(collection(db,'bankIn'),where('used','==',false)),snap=>{bank=snap.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>toast('โหลดเงินเข้าไม่สำเร็จ: '+(e.code||'')));
   unsub=()=>{u1();u2()};
 }
