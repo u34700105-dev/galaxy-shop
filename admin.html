@@ -128,7 +128,7 @@ const CFG={
   messagingSenderId:"854045350869",
   appId:"1:854045350869:web:fba9a2ac3ce83bb7797b5c"
 };
-const app=initializeApp(CFG);
+const app=initializeApp(CFG,'galaxy-admin');
 const auth=getAuth(app),db=getFirestore(app);
 const DOMAIN='@galaxyshop.local';
 const $=id=>document.getElementById(id);
@@ -180,7 +180,7 @@ function setView(title){
   v.appendChild(el('h2','',title));
   const box=el('div');v.appendChild(box);return box;
 }
-function viewHome(){viewSlips()}
+function viewHome(){stop();$('wrap').hidden=true;$('home').hidden=false;document.body.classList.add('homebg')}
 function parseAmt(s){const n=parseInt(String(s).replace(/[^0-9]/g,''),10);return Number.isFinite(n)&&n>0&&n<1000000000?n:0}
 
 /* รีเซ็ตระบบ: สั่งให้ทุกหน้าที่เปิดอยู่ล้างแคชแล้วโหลดใหม่ */
@@ -522,7 +522,7 @@ function viewSlips(){
             const tr=doc(db,'topups',t.id),ts=await tx.get(tr);
             if(!ts.exists()||ts.data().status!=='pending')throw new Error('สลิปนี้ถูกจัดการไปแล้ว');
             const ur=doc(db,'users',t.uid),us=await tx.get(ur);
-            if(!us.exists())throw new Error('ไม่พบบัญชีลูกค้า');
+            if(!us.exists())throw new Error('ไม่พบข้อมูลลูกค้าคนนี้ในระบบ ให้ลูกค้าเข้าสู่ระบบด้วย Google หรือสมัครใหม่ก่อน แล้วค่อยอนุมัติ');
             let br=null;
             if(link){br=doc(db,'bankIn',link.id);const bs=await tx.get(br);if(!bs.exists()||bs.data().used)throw new Error('เงินเข้ารายการนี้ถูกใช้ไปแล้ว ลองโหลดหน้าใหม่')}
             tx.update(ur,{balance:(us.data().balance||0)+a});
