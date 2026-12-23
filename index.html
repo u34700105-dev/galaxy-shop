@@ -924,7 +924,6 @@ function topupBcel(ac){
   const qn=el('p','gs','ชื่อบัญชี: TIK SYVILAY MRS · สแกนด้วยแอปธนาคารที่รองรับ LAO QR เช่น BCEL One แล้วใส่จำนวนเงินที่ต้องการเติม');qn.style.marginTop='6px';qb.appendChild(qn);
   const qd=document.createElement('a');qd.href=STATIC_QR;qd.download='galaxy-shop-laoqr.png';qd.textContent='บันทึกรูป QR';qd.style.cssText='display:inline-block;margin-top:4px;text-decoration:underline';qb.appendChild(qd);
   slab.parentNode.insertBefore(qb,slab);
-  const ab=el('div');ab.style.cssText='margin:0 0 12px';const al=el('label','lb','จำนวนเงินที่โอน (กีบ)');al.setAttribute('for','t_a');const ai=document.createElement('input');ai.className='fi';ai.id='t_a';ai.inputMode='numeric';ai.placeholder='เช่น 50000 (ใส่ให้ตรงกับที่โอนจริง)';ai.maxLength=12;ab.appendChild(al);ab.appendChild(ai);const aw=el('p','','กรุณากรอกตัวเลขให้ตรงกับจำนวนเงินที่โอน ถ้าไม่ตรง ระบบจะไม่เติมเงินเข้าอัตโนมัติ แต่จะส่งข้อมูลไปให้แอดมินตรวจสอบ');aw.id='t_w';aw.setAttribute('role','note');aw.style.cssText='margin:8px 0 0;padding:9px 12px;border-radius:10px;border:1px solid #f0b429;background:#fff6d9;color:#7a4b00;font-size:13px;line-height:1.5;text-align:left';ab.appendChild(aw);slab.parentNode.insertBefore(ab,slab);
   let slip=null;
   $('t_f').onchange=async()=>{
     const f=$('t_f').files[0],h=$('t_h');h.textContent='';slip=null;$('t_p').hidden=true;
@@ -933,14 +932,12 @@ function topupBcel(ac){
   };
   $('t_go').onclick=async()=>{
     const m=$('t_m'),h=$('t_h');m.textContent='';m.className='msg';h.textContent='';
-    const claimed=parseInt(String($('t_a').value).replace(/[^0-9]/g,''),10);
-    if(!Number.isFinite(claimed)||claimed<1||claimed>1000000000){h.textContent='กรุณากรอกจำนวนเงินที่โอน (กีบ) เป็นตัวเลข';return}
     if(!slip){h.textContent='กรุณาเลือกรูปสลิปก่อน';return}
     const b=$('t_go');b.disabled=true;
     try{
-      const base={uid:auth.currentUser.uid,username:who,slip:slip,status:'pending',createdAt:serverTimestamp(),claimedAmount:claimed};
+      const base={uid:auth.currentUser.uid,username:who,slip:slip,status:'pending',createdAt:serverTimestamp()};
       await addDoc(collection(db,'topups'),base);
-      m.textContent='ส่งสลิปแล้ว รอทางร้านตรวจสอบ ยอดจะเข้าให้';slip=null;$('t_f').value='';$('t_a').value='';$('t_p').hidden=true;
+      m.textContent='ส่งสลิปแล้ว รอทางร้านตรวจสอบ ยอดจะเข้าให้';slip=null;$('t_f').value='';$('t_p').hidden=true;
     }catch(e){m.className='msg err';m.textContent=errText(e)}
     b.disabled=false;
   };
@@ -970,10 +967,6 @@ function tab(t){
 function showApp(){$('home').hidden=true;$('reg').hidden=true;$('app').hidden=false;tab('home')}
 function showHome(){$('app').hidden=true;$('reg').hidden=true;$('home').hidden=false}
 const avSrc=document.querySelector('.avimg').src;$('pavimg').src=avSrc;
-document.addEventListener('click',e=>{
-  const n=e.target.closest&&e.target.closest('.nav button');
-  if(n&&/เติมเครดิต/.test(n.innerText)){const a=$('t_a');if(a){a.readOnly=false;a.style.background='';}}
-});
 // ===== โอนตามยอดแพ็ก: พาไปหน้าโอนพร้อมยอดที่ต้องโอน =====
 function needTopup(amt,host){
   const b=el('button','btn','โอน '+fmt(amt)+' กีบ (ไปหน้าโอนเงิน)');b.type='button';b.style.marginTop='8px';
@@ -986,9 +979,7 @@ function openTopupWith(amt){
     const t=[...document.querySelectorAll('#ac button')].find(x=>/เติมเงินเข้าเว็บ/.test(x.innerText));
     if(t)t.click();
     setTimeout(()=>{
-      const a=$('t_a');if(a){a.value=String(amt);a.readOnly=true;a.style.background='#f1f0f7'}
-      const w=$('t_w');if(w)w.textContent='โอนเงิน '+fmt(amt)+' กีบ ให้ตรงยอดนี้ทุกบาท แล้วแนบสลิปด้านล่าง ระบบจะเติมเครดิตให้เมื่อเงินเข้า';
-      if(a)a.scrollIntoView({block:'center'});
+      const h=$('t_h');if(h){h.textContent='โอน '+fmt(amt)+' กีบ ตามยอดนี้ทุกบาท แล้วแนบสลิป แอดมินจะตรวจและเติมให้';h.className='msg'}
     },250);
   },250);
 }
